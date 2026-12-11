@@ -10,30 +10,30 @@
   /* ---------- MENU ---------- */
   // axis: v = runs north–south (x position), h = runs east–west (y position)
   const SMOOTHIES = [
-    { id: 'crenshaw-blvd', name: 'Crenshaw Blvd', g: 'sweet', axis: 'v', at: 205, img: 1, ing: 'Cacao powder, granola, banana, dates, almond butter, almond milk, cold brew' },
-    { id: 'arlington-ave', name: 'Arlington Ave', g: 'green', axis: 'v', at: 280, img: 1, ing: 'Spinach, kale, apple, banana, celery, pineapple' },
-    { id: 'st-andrews', name: 'St Andrews', g: 'green', axis: 'v', at: 350, img: 1, ing: 'Spinach, kale, cacao nibs, almond butter, spirulina, dates, plant-based protein' },
-    { id: 'western-ave', name: 'Western Ave', g: 'green', axis: 'v', at: 420, img: 1, ing: 'Spinach, spirulina, apple, banana, almond milk' },
-    { id: 'denker-blvd', name: 'Denker Blvd', g: 'berry', axis: 'v', at: 488, img: 1, ing: 'Blackberry, strawberry, blueberry, banana, almond milk' },
-    { id: 'normandie-ave', name: 'Normandie Ave', g: 'green', axis: 'v', at: 555, img: 0, ing: 'Spinach, celery, apple, banana, almond milk' },
-    { id: 'vermont-ave', name: 'Vermont Ave', g: 'green', axis: 'v', at: 632, img: 1, ing: 'Kale, apple, pineapple, granola, banana' },
-    { id: 'hoover-street', name: 'Hoover Street', g: 'sweet', axis: 'v', at: 706, img: 0, ing: 'Blueberry, granola, kale, banana, almond butter, plant-based protein, almond milk' },
-    { id: 'figueroa-street', name: 'Figueroa Street', g: 'berry', axis: 'v', at: 790, img: 1, ing: 'Apple, açaí, banana, blueberry, strawberry' },
-    { id: 'main-street', name: 'Main Street', g: 'berry', axis: 'v', at: 870, img: 1, ing: 'Strawberry, mango, banana, plant-based protein, almond milk' },
-    { id: 'broadway', name: 'Broadway', g: 'sweet', axis: 'v', at: 945, img: 1, ing: 'Orange, banana, pineapple, mango' },
-    { id: 'pico-blvd', name: 'Pico Blvd', g: 'sweet', axis: 'h', at: 80, img: 1, ing: 'Horchata-inspired: cacao nibs, granola, banana, vanilla, cinnamon, dates, rice milk' },
-    { id: 'washington-blvd', name: 'Washington Blvd', g: 'berry', axis: 'h', at: 180, img: 1, ing: 'Açaí, blueberry, strawberry, banana, almond milk' },
-    { id: 'adams-blvd', name: 'Adams Blvd', g: 'sweet', axis: 'h', at: 300, img: 1, ing: 'Strawberry, banana, apple, granola, almond milk' },
-    { id: 'jefferson-blvd', name: 'Jefferson Blvd', g: 'berry', axis: 'h', at: 400, img: 1, ing: 'Blackberry, açaí, apple, strawberry, banana' },
-    { id: 'slauson-ave', name: 'Slauson Ave', g: 'sweet', axis: 'h', at: 640, img: 0, ing: 'Blueberry, granola, spinach, banana, almond butter, E3 Live Blue Majik, almond milk' }
+    { id: 'crenshaw-blvd', name: 'Crenshaw Blvd', g: 'sweet', axis: 'v', at: 205, c: '#a6724b', ing: 'Cacao powder, granola, banana, dates, almond butter, almond milk, cold brew' },
+    { id: 'arlington-ave', name: 'Arlington Ave', g: 'green', axis: 'v', at: 280, c: '#6a800f', ing: 'Spinach, kale, apple, banana, celery, pineapple' },
+    { id: 'st-andrews', name: 'St Andrews', g: 'green', axis: 'v', at: 350, c: '#5b7208', ing: 'Spinach, kale, cacao nibs, almond butter, spirulina, dates, plant-based protein' },
+    { id: 'western-ave', name: 'Western Ave', g: 'green', axis: 'v', at: 420, c: '#718b20', ing: 'Spinach, spirulina, apple, banana, almond milk' },
+    { id: 'denker-blvd', name: 'Denker Blvd', g: 'berry', axis: 'v', at: 488, c: '#91454f', ing: 'Blackberry, strawberry, blueberry, banana, almond milk' },
+    { id: 'normandie-ave', name: 'Normandie Ave', g: 'green', axis: 'v', at: 555, c: '#abb36e', ing: 'Spinach, celery, apple, banana, almond milk' },
+    { id: 'vermont-ave', name: 'Vermont Ave', g: 'green', axis: 'v', at: 632, c: '#69871c', ing: 'Kale, apple, pineapple, granola, banana' },
+    { id: 'hoover-street', name: 'Hoover Street', g: 'sweet', axis: 'v', at: 706, c: '#715562', ing: 'Blueberry, granola, kale, banana, almond butter, plant-based protein, almond milk' },
+    { id: 'figueroa-street', name: 'Figueroa Street', g: 'berry', axis: 'v', at: 790, c: '#bd605f', ing: 'Apple, açaí, banana, blueberry, strawberry' },
+    { id: 'main-street', name: 'Main Street', g: 'berry', axis: 'v', at: 870, c: '#b98d6e', ing: 'Strawberry, mango, banana, plant-based protein, almond milk' },
+    { id: 'broadway', name: 'Broadway', g: 'sweet', axis: 'v', at: 945, c: '#cb962a', ing: 'Orange, banana, pineapple, mango' },
+    { id: 'pico-blvd', name: 'Pico Blvd', g: 'sweet', axis: 'h', at: 80, c: '#ad7c51', ing: 'Horchata-inspired: cacao nibs, granola, banana, vanilla, cinnamon, dates, rice milk' },
+    { id: 'washington-blvd', name: 'Washington Blvd', g: 'berry', axis: 'h', at: 180, c: '#aa5b5c', ing: 'Açaí, blueberry, strawberry, banana, almond milk' },
+    { id: 'adams-blvd', name: 'Adams Blvd', g: 'sweet', axis: 'h', at: 300, c: '#aa7f62', ing: 'Strawberry, banana, apple, granola, almond milk' },
+    { id: 'jefferson-blvd', name: 'Jefferson Blvd', g: 'berry', axis: 'h', at: 400, c: '#9d4a53', ing: 'Blackberry, açaí, apple, strawberry, banana' },
+    { id: 'slauson-ave', name: 'Slauson Ave', g: 'sweet', axis: 'h', at: 640, c: '#2b4960', ing: 'Blueberry, granola, spinach, banana, almond butter, E3 Live Blue Majik, almond milk' }
   ];
   const GROUP = { green: 'Green smoothie', berry: 'Berry smoothie', sweet: 'Sweet & soothing smoothie' };
 
   const BOWLS = [
-    { id: 'acai-bowl', name: 'Açaí Bowl', img: 1, ing: 'Banana, açaí, strawberry, blueberry', tint: '#5b2140' },
-    { id: 'dragonfruit-bowl', name: 'Dragonfruit Bowl', img: 1, ing: 'Banana, dragonfruit (pitaya), strawberry, blueberry', tint: '#c2266b' },
-    { id: 'crenshaw-bowl', name: 'Crenshaw Bowl', img: 0, ing: 'Banana, açaí, cacao powder, dates, granola, cold brew, almond milk', tint: '#4a2a1c' },
-    { id: 'pico-bowl', name: 'Pico Bowl', img: 1, ing: 'Horchata-inspired: banana, açaí, cinnamon, vanilla, granola, dates, cacao powder, rice milk', tint: '#8a5a33' }
+    { id: 'acai-bowl', name: 'Açaí Bowl', ing: 'Banana, açaí, strawberry, blueberry', c: '#6c3333' },
+    { id: 'dragonfruit-bowl', name: 'Dragonfruit Bowl', ing: 'Banana, dragonfruit (pitaya), strawberry, blueberry', c: '#8d1642' },
+    { id: 'crenshaw-bowl', name: 'Crenshaw Bowl', ing: 'Banana, açaí, cacao powder, dates, granola, cold brew, almond milk', c: '#491f15' },
+    { id: 'pico-bowl', name: 'Pico Bowl', ing: 'Horchata-inspired: banana, açaí, cinnamon, vanilla, granola, dates, cacao powder, rice milk', c: '#884c2f' }
   ];
 
   const JUICES = [
@@ -92,9 +92,28 @@
   // truck pin above everything
   map.appendChild($('.truck-pin', map));
 
+  /* ---------- motion helpers ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const BOUNCE = 'cubic-bezier(.34,1.56,.64,1)';
+  // The bounce is saved for picking a cup or a bowl (same rule as AGIIT).
+  function bounceIn(el, dir = 1) {
+    if (reduce || !el) return;
+    el.animate([
+      { transform: `translate(${56 * dir}px, 26px) rotate(${7 * dir}deg)`, opacity: 0 },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 620, easing: BOUNCE });
+  }
+  function pulse(el) {
+    if (reduce || !el) return;
+    el.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 480, easing: 'ease-out' });
+  }
+  const tint = (c, pct) => `color-mix(in srgb, ${c} ${pct}%, var(--paper))`;
+
   /* ---------- STOP PANEL ---------- */
+  const route = $('#route');
   const stop = $('.stop');
   const stopImg = $('.stop-photo img', stop);
+  const cupline = $('[data-cupline]');
   let current = SMOOTHIES.find(s => s.id === 'western-ave');
   let base = 'As made';
   const addons = new Set();
@@ -102,22 +121,31 @@
   const baseBox = $('[data-base]');
   baseBox.innerHTML = BASES.map(b => `<button type="button" aria-pressed="${b === base}">${b}</button>`).join('');
 
-  function selectStreet(id, { scroll = false } = {}) {
+  function renderCupline() {
+    const bits = [base === 'As made' ? 'as made' : `${base.toLowerCase()} milk`, ...[...addons].map(a => '+ ' + a.toLowerCase())];
+    cupline.innerHTML = `<span class="cup-dot" style="background:${current.c}"></span><b>${esc(current.name)}</b> <span>${bits.map(esc).join(' · ')}</span>`;
+  }
+
+  function selectStreet(id, { scroll = false, quiet = false } = {}) {
     const s = SMOOTHIES.find(x => x.id === id);
     if (!s) return;
+    const dir = SMOOTHIES.indexOf(s) >= SMOOTHIES.indexOf(current) ? 1 : -1;
+    const changed = s !== current;
     current = s;
+    hidePair();
     $$('.st', map).forEach(g => g.classList.toggle('on', g.dataset.id === id));
     $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id));
     map.classList.add('has-on');
     stop.dataset.g = s.g;
+    route.style.setProperty('--stage', tint(s.c, 26));
+    stop.style.setProperty('--cup', s.c);
     $('[data-s=name]', stop).textContent = s.name;
     $('[data-s=group]', stop).textContent = GROUP[s.g];
     $('[data-s=ing]', stop).textContent = s.ing;
-    stop.classList.toggle('no-photo', !s.img);
-    if (s.img) { stopImg.src = `img/m/${s.id}.webp`; stopImg.alt = `${s.name} smoothie`; }
-    else { stopImg.removeAttribute('src'); stopImg.alt = ''; }
-    stop.classList.remove('pop'); void stop.offsetWidth; stop.classList.add('pop');
-    if (scroll && matchMedia('(max-width: 900px)').matches) stop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    stopImg.src = `img/m/${s.id}.webp`; stopImg.alt = `${s.name} smoothie in a Straight Up cup`;
+    renderCupline();
+    if (!quiet && changed) { bounceIn(stopImg, dir); bounceIn($('.sign-stop', stop), dir); }
+    if (scroll && matchMedia('(max-width: 900px)').matches) stop.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
   streets.addEventListener('click', e => {
@@ -132,7 +160,7 @@
   // grouped chip list
   ['green', 'berry', 'sweet'].forEach(gr => {
     $(`[data-list=${gr}]`).innerHTML = SMOOTHIES.filter(s => s.g === gr)
-      .map(s => `<button type="button" data-pick="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join('');
+      .map(s => `<button type="button" data-pick="${s.id}" aria-pressed="false"><i style="background:${s.c}"></i>${esc(s.name)}</button>`).join('');
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-pick]'); if (b) selectStreet(b.dataset.pick, { scroll: true });
@@ -142,32 +170,93 @@
     const b = e.target.closest('button'); if (!b) return;
     base = b.textContent;
     $$('button', baseBox).forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderCupline();
   });
   $('[data-addons]').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', on);
     on ? addons.add(b.textContent) : addons.delete(b.textContent);
-  });
-  $('[data-add-smoothie]').addEventListener('click', () => {
-    const detail = [base !== 'As made' ? `${base} milk base` : '', ...addons].filter(Boolean).join(' · ');
-    addItem({ name: `${current.name} smoothie`, price: 12, detail, addons: addons.size });
-    // reset add-ons for the next cup
-    addons.clear();
-    $$('[data-addons] button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    renderCupline();
   });
 
-  /* ---------- BOWLS ---------- */
-  $('[data-bowls]').innerHTML = BOWLS.map(b => `
-    <article class="bowl" style="--tint:${b.tint}">
-      <div class="bowl-photo">${b.img
-        ? `<img src="img/m/${b.id}.webp" alt="${esc(b.name)}" width="720" height="720" loading="lazy">`
-        : `<span class="stop-nophoto">Photo coming soon</span>`}</div>
-      <h3>${esc(b.name)}</h3>
-      <p>${esc(b.ing)}</p>
-      <div class="stop-foot"><span class="price">$14</span>
-        <button class="btn btn-line" type="button" data-add='${esc(JSON.stringify({ name: b.name, price: 14 }))}'>Add</button></div>
-    </article>`).join('');
+  /* ---------- PAIRING (after Add, like AGIIT's drink pairing) ---------- */
+  const pairEl = $('[data-pair]');
+  const PAIRS = {
+    green: [{ k: 'j6' }, { k: 'j5' }, { k: 'b:acai-bowl' }],
+    berry: [{ k: 'b:dragonfruit-bowl' }, { k: 'j2' }, { k: 'coco' }],
+    sweet: [{ k: 'b:pico-bowl' }, { k: 'j3' }, { k: 'coco' }]
+  };
+  const pairItem = k => {
+    if (k === 'coco') return { name: 'Fresh coconut water', price: 8, sw: '#efe9d8', why: 'Clean and light next to something rich.' };
+    if (k[0] === 'j') { const j = JUICES[+k.slice(1) - 1]; return { name: `Pressed juice No. ${j.n}`, detail: j.ing, price: 10, sw: j.c, why: j.ing }; }
+    const b = BOWLS.find(x => 'b:' + x.id === k); return { name: b.name, price: 14, img: `img/m/${b.id}.webp`, why: b.ing };
+  };
+  function showPair() {
+    $('[data-pair-title]').textContent = `Goes with ${current.name}`;
+    $('[data-pair-list]').innerHTML = PAIRS[current.g].map(({ k }) => {
+      const it = pairItem(k);
+      return `<li><button type="button" class="pair-item" data-pair-add="${k}" aria-pressed="false">
+        ${it.img ? `<img src="${it.img}" alt="" width="64" height="64">` : `<span class="pair-sw" style="--c:${it.sw}"></span>`}
+        <span class="pair-txt"><b>${esc(it.name)}</b><small>${esc(it.why)}</small></span>
+        <span class="pair-price">+${money(it.price)}</span></button></li>`;
+    }).join('');
+    pairEl.hidden = false;
+    stop.classList.add('pairing');
+    if (!reduce) $$('.pair > *', stop).forEach((el, i) => el.animate([{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: i * 60, easing: 'ease-out', fill: 'backwards' }));
+    $('.pair-item', pairEl).focus({ preventScroll: true });
+  }
+  function hidePair() { if (pairEl) { pairEl.hidden = true; stop.classList.remove('pairing'); } }
+  pairEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-pair-add]');
+    if (b) {
+      const it = pairItem(b.dataset.pairAdd);
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on);
+      if (on) addItem(it, { quiet: true }); else removeOne(it);
+      return;
+    }
+    if (e.target.closest('[data-pair-close]')) { hidePair(); $('[data-add-smoothie]').focus(); }
+    if (e.target.closest('[data-open-cart]')) hidePair();
+  });
+
+  $('[data-add-smoothie]').addEventListener('click', () => {
+    const detail = [base !== 'As made' ? `${base} milk base` : '', ...addons].filter(Boolean).join(' · ');
+    addItem({ name: `${current.name} smoothie`, price: 12, detail, addons: addons.size }, { quiet: true });
+    addons.clear();
+    $$('[data-addons] button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    renderCupline();
+    showPair();
+  });
+
+  /* ---------- BOWLS: a pick-one stage ---------- */
+  const bowlsSec = $('#bowls');
+  let bowl = BOWLS[0];
+  $('[data-bowl-picks]').innerHTML = BOWLS.map((b, i) => `
+    <button type="button" role="radio" aria-checked="${i === 0}" data-bowl="${b.id}" style="--c:${b.c}">
+      <img src="img/m/${b.id}.webp" alt="" width="96" height="96" loading="lazy"><span>${esc(b.name)}</span>
+    </button>`).join('');
+  function pickBowl(id, quiet) {
+    const b = BOWLS.find(x => x.id === id); if (!b) return;
+    const dir = BOWLS.indexOf(b) >= BOWLS.indexOf(bowl) ? 1 : -1;
+    const changed = b !== bowl; bowl = b;
+    $$('[data-bowl]').forEach(x => x.setAttribute('aria-checked', x.dataset.bowl === id));
+    bowlsSec.style.setProperty('--stage', tint(b.c, 22));
+    bowlsSec.style.setProperty('--cup', b.c);
+    const img = $('[data-bowl-img]'); img.src = `img/m/${b.id}.webp`; img.alt = b.name;
+    $('[data-bowl-name]').textContent = b.name;
+    $('[data-bowl-ing]').textContent = b.ing;
+    if (!quiet && changed) bounceIn(img, dir);
+  }
+  $('[data-bowl-picks]').addEventListener('click', e => { const b = e.target.closest('[data-bowl]'); if (b) pickBowl(b.dataset.bowl); });
+  $('[data-bowl-picks]').addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const i = (BOWLS.indexOf(bowl) + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + BOWLS.length) % BOWLS.length;
+    pickBowl(BOWLS[i].id); $(`[data-bowl="${BOWLS[i].id}"]`).focus();
+  });
+  $('[data-add-bowl]').addEventListener('click', () => addItem({ name: bowl.name, price: 14 }));
+  pickBowl(bowl.id, true);
 
   /* ---------- JUICE SHELF ---------- */
   $('[data-shelf]').innerHTML = JUICES.map(j => `
@@ -200,7 +289,7 @@
     cart: saved.cart || [],
     step: 'cart',
     when: 'asap', name: saved.name || '', phone: saved.phone || '', note: '', text: true,
-    pay: 'window', tip: 0,
+    pay: 'window', tip: 0, how: 'window', carColor: '', carType: '',
     last: saved.last || null
   };
   const persist = () => {
@@ -217,15 +306,25 @@
   const subtotal = () => state.cart.reduce((n, i) => n + i.qty * i.price, 0);
   const tipAmt = () => Math.round(subtotal() * state.tip) / 100;
 
-  function addItem(item) {
-    const key = `${item.name}|${item.detail || ''}`;
+  const keyOf = item => `${item.name}|${item.detail || ''}`;
+  function addItem(raw, { quiet = false } = {}) {
+    const item = { name: raw.name, price: raw.price, detail: raw.detail || '', addons: raw.addons || 0 };
+    const key = keyOf(item);
     const hit = state.cart.find(i => i.key === key);
-    if (hit) hit.qty++; else state.cart.push({ key, qty: 1, detail: '', ...item });
+    if (hit) hit.qty++; else state.cart.push({ key, qty: 1, ...item });
     persist(); syncCount();
+    pulse($('.cart-btn'));
+    if (quiet) return;
     clearTimeout(toastT);
     toast.innerHTML = `<span>Added ${esc(item.name)}</span><button type="button" data-open-cart>View order (${count()})</button>`;
     toast.classList.add('show');
     toastT = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+  function removeOne(raw) {
+    const i = state.cart.findIndex(x => x.key === keyOf({ name: raw.name, detail: raw.detail || '' }));
+    if (i < 0) return;
+    if (--state.cart[i].qty <= 0) state.cart.splice(i, 1);
+    persist(); syncCount();
   }
 
   function syncCount() {
@@ -292,6 +391,14 @@
       <a class="btn btn-line btn-wide" href="https://www.doordash.com/store/straight-up-fast-food-los-angeles-31537903/" target="_blank" rel="noopener">Want it delivered? DoorDash</a>`;
   }
 
+  const CAR_COLORS = [['Black', '#151515'], ['White', '#f7f7f2'], ['Silver', '#c4c7cc'], ['Gray', '#6d7178'], ['Red', '#b3242b'], ['Blue', '#244e9c'], ['Green', '#2f6b3a'], ['Gold', '#c9a24a']];
+  const CAR_TYPES = ['Sedan', 'SUV', 'Truck', 'Hatchback', 'Van', 'Coupe'];
+  const carText = () => `${state.carColor.toLowerCase()} ${state.carType === 'SUV' ? 'SUV' : state.carType.toLowerCase()}`;
+  function carSays() {
+    if (state.carColor && state.carType) return `We'll look for a ${carText()}.`;
+    if (state.carColor || state.carType) return 'Now pick the other one.';
+    return 'Tap a color and a type.';
+  }
   function rPickup() {
     const sl = slots();
     if (state.when !== 'asap' && !sl.includes(state.when)) state.when = 'asap';
@@ -302,7 +409,20 @@
           ${sl.map(t => `<button type="button" data-v="${t}" aria-pressed="${state.when === t}">${t}</button>`).join('')}
         </div>
       </fieldset>
-      <p class="demo-note">Where: the truck at 2600 S Vermont Ave. The truck posts its hours on Instagram; these times are an example.</p>
+      <p class="demo-note">The truck posts its hours on Instagram; these times are an example.</p>
+      <fieldset class="opt"><legend>How</legend>
+        <div class="how" data-how>
+          <button type="button" data-v="window" aria-pressed="${state.how === 'window'}"><b>Walk up to the window</b><small>2600 S Vermont Ave</small></button>
+          <button type="button" data-v="car" aria-pressed="${state.how === 'car'}"><b>Bring it to my car</b><small>Pull up on Vermont; we walk it out</small></button>
+        </div>
+      </fieldset>
+      <div class="carpick" data-car ${state.how === 'car' ? '' : 'hidden'}>
+        <p class="carpick-l">Car color</p>
+        <div class="swatches" data-carcolor>${CAR_COLORS.map(([n, c]) => `<button type="button" data-v="${n}" aria-pressed="${state.carColor === n}" aria-label="${n}" title="${n}" style="--sw:${c}"></button>`).join('')}</div>
+        <p class="carpick-l">Type</p>
+        <div class="chips" data-cartype>${CAR_TYPES.map(t => `<button type="button" data-v="${t}" aria-pressed="${state.carType === t}">${t}</button>`).join('')}</div>
+        <p class="carsays" data-carsays>${carSays()}</p>
+      </div>
       <label class="field"><span>Name for the order</span>
         <input type="text" data-f="name" autocomplete="given-name" value="${esc(state.name)}" placeholder="So we can call it out" required></label>
       <label class="field"><span>Phone <small>optional</small></span>
@@ -332,6 +452,7 @@
         <div><span>${count()} item${count() === 1 ? '' : 's'}</span><span>${money(st)}</span></div>
         <div><span>Tip</span><span>${money(tipAmt())}</span></div>
         <div><span>Pickup</span><span>${state.when === 'asap' ? 'ASAP' : state.when} · ${esc(state.name)}</span></div>
+        <div><span>Where</span><span>${state.how === 'car' ? 'To your ' + esc(carText()) : 'Walk-up window'}</span></div>
         <div class="sum-total"><span>Total</span><span>${money(st + tipAmt())}</span></div>
       </div>`;
     foot.innerHTML = `<p class="demo-note">Demo: placing the order sends nothing to the truck.</p>
@@ -342,18 +463,18 @@
   function rDone() {
     const o = state.last;
     if (!o) { go('cart'); return; }
-    const stages = ['Received', 'Blending', 'Ready at the window'];
+    const stages = ['Received', 'Blending', o.car ? 'On its way to your car' : 'Ready at the window'];
     const elapsed = (Date.now() - o.at) / 1000;
     const stage = Math.min(2, Math.floor(elapsed / 8)); // demo pace: a stage every 8 s
     body.innerHTML = `
-      <div class="receipt">
+      <div class="receipt stub">
         <p class="kicker">Order number</p>
         <p class="order-no">${esc(o.no)}</p>
-        <p>${esc(o.name)}, ${o.when === 'asap' ? 'your order is coming up in about 10–15 minutes' : `see you at ${esc(o.when)}`}. 2600 S Vermont Ave.</p>
+        <p>${esc(o.name)}, ${o.when === 'asap' ? 'your order is coming up in about 10–15 minutes' : `see you at ${esc(o.when)}`}. ${o.car ? `We'll walk it out to your ${esc(o.car)} on Vermont.` : 'Walk-up window, 2600 S Vermont Ave.'}</p>
         <ol class="track">${stages.map((t, i) => `<li class="${i < stage ? 'past' : i === stage ? 'on' : ''}"><span></span>${t}</li>`).join('')}</ol>
-        <p class="demo-note">${stage < 2 ? 'Demo tracker: it moves on its own every few seconds.' : o.text && o.phone ? `In the live version, a text goes to ${esc(o.phone)} now.` : 'Head to the window and give your name.'}</p>
+        <p class="demo-note">${stage < 2 ? 'Demo tracker: it moves on its own every few seconds.' : o.text && o.phone ? `In the live version, a text goes to ${esc(o.phone)} now.` : (o.car ? 'Ready: someone is walking it out to your car.' : 'Head to the window and give your name.')}</p>
         <ul class="lines lines-sm">${o.items.map(i => `<li class="line"><div class="line-main"><b>${i.qty} × ${esc(i.name)}</b>${i.detail ? `<small>${esc(i.detail)}</small>` : ''}</div><span class="line-price">${money(i.qty * i.price)}</span></li>`).join('')}</ul>
-        <div class="summary"><div class="sum-total"><span>${o.pay === 'window' ? 'Due at the window' : 'Paid online (demo)'}</span><span>${money(o.total)}</span></div></div>
+        <div class="summary"><div class="sum-total"><span>${o.pay === 'window' ? (o.car ? 'Due at pickup' : 'Due at the window') : 'Paid online (demo)'}</span><span>${money(o.total)}</span></div></div>
       </div>`;
     foot.innerHTML = `<button class="btn btn-line btn-wide" type="button" data-new>Start a new order</button>`;
     clearTimeout(trackT);
@@ -373,14 +494,29 @@
       const b = e.target.closest(`${sel} button`); if (!b) return false;
       state[key] = cast(b.dataset.v); render(); return true;
     };
-    if (pick('[data-when]', 'when') || pick('[data-pay]', 'pay') || pick('[data-tip]', 'tip', Number)) return;
+    if (pick('[data-when]', 'when') || pick('[data-pay]', 'pay') || pick('[data-tip]', 'tip', Number) || pick('[data-how]', 'how')) return;
+    const cb = e.target.closest('[data-carcolor] button, [data-cartype] button');
+    if (cb) {
+      const key = cb.parentElement.matches('[data-carcolor]') ? 'carColor' : 'carType';
+      state[key] = cb.dataset.v;
+      $$('button', cb.parentElement).forEach(x => x.setAttribute('aria-pressed', x === cb));
+      $('[data-carsays]').textContent = carSays();
+      if (state.carColor && state.carType) { $('[data-car]').removeAttribute('aria-invalid'); const er = $('[data-err]'); if (er) er.hidden = true; }
+      return;
+    }
 
     const nx = e.target.closest('[data-next]');
     if (nx) {
       if (nx.dataset.next === 'pay') {
+        const er = $('[data-err]');
         if (!state.name.trim()) {
-          $('[data-err]').hidden = false;
+          er.textContent = 'Add a name so the truck can call your order.'; er.hidden = false;
           $('[data-f=name]').focus(); return;
+        }
+        if (state.how === 'car' && !(state.carColor && state.carType)) {
+          er.textContent = "Pick your car's color and type so we can find you."; er.hidden = false;
+          $('[data-car]').setAttribute('aria-invalid', 'true');
+          $('[data-car]').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return;
         }
       }
       go(nx.dataset.next); return;
@@ -391,10 +527,13 @@
         no: 'SU-' + String(Math.floor(1000 + Math.random() * 9000)),
         at: Date.now(), items: state.cart.map(i => ({ ...i })),
         name: state.name.trim(), phone: state.phone.trim(), text: state.text,
-        when: state.when, pay: state.pay, total: subtotal() + tipAmt()
+        when: state.when, pay: state.pay, total: subtotal() + tipAmt(),
+        car: state.how === 'car' ? carText() : ''
       };
       state.cart = []; state.tip = 0; state.note = '';
-      persist(); syncCount(); go('done'); return;
+      persist(); syncCount(); go('done');
+      if (!reduce) $('.stub', body).animate([{ transform: 'translateY(40px) rotate(-2deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: BOUNCE });
+      return;
     }
     if (e.target.closest('[data-track]')) { go('done'); return; }
     if (e.target.closest('[data-new]')) { state.last = null; persist(); go('cart'); }

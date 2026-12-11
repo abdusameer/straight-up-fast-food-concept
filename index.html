@@ -85,7 +85,7 @@
     </div>
 
     <article class="stop" aria-live="polite">
-      <div class="stop-photo"><img alt="" width="720" height="720"><span class="stop-nophoto">Photo coming soon</span></div>
+      <div class="stop-photo"><img alt="" width="760" height="760"></div>
       <div class="stop-body">
         <div class="sign sign-stop"><span data-s="name">Western Ave</span></div>
         <p class="stop-group" data-s="group">Green</p>
@@ -112,9 +112,19 @@
             <button type="button" aria-pressed="false">Dates</button>
           </div>
         </fieldset>
+        <div class="cupline" data-cupline aria-live="polite"></div>
         <div class="stop-foot">
           <span class="price">$12</span>
           <button class="btn btn-ink" type="button" data-add-smoothie>Add to order</button>
+        </div>
+      </div>
+      <div class="pair" data-pair hidden>
+        <p class="kicker">In your order ✓</p>
+        <h3 class="pair-title" data-pair-title>Goes with it</h3>
+        <ul class="pair-list" data-pair-list></ul>
+        <div class="pair-actions">
+          <button class="btn btn-ink" type="button" data-open-cart>Check out</button>
+          <button class="btn btn-line" type="button" data-pair-close>Keep browsing</button>
         </div>
       </div>
     </article>
@@ -132,9 +142,20 @@
   <div class="sec-head">
     <p class="kicker">Smoothie bowls · $14</p>
     <h2 id="bowls-title">Bowls, built heavy.</h2>
-    <p class="sec-sub">Every bowl comes topped with granola, strawberry, blueberry, banana and coconut shreds.</p>
+    <p class="sec-sub">Pick one. Every bowl comes topped with granola, strawberry, blueberry, banana and coconut shreds.</p>
   </div>
-  <div class="bowl-row" data-bowls></div>
+  <div class="bowl-stage">
+    <div class="bowl-picks" role="radiogroup" aria-label="Pick a bowl" data-bowl-picks></div>
+    <div class="bowl-show">
+      <div class="bowl-photo"><img data-bowl-img alt="" width="760" height="760"></div>
+      <div class="bowl-info">
+        <h3 data-bowl-name></h3>
+        <p data-bowl-ing></p>
+        <p class="bowl-top">Topped with granola, strawberry, blueberry, banana &amp; coconut</p>
+        <div class="stop-foot"><span class="price">$14</span><button class="btn btn-ink" type="button" data-add-bowl>Add to order</button></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- JUICE -->
@@ -200,7 +221,7 @@
 
 <footer class="foot">
   <img src="img/logo.webp" alt="Straight Up Fast Food logo" width="96" height="96">
-  <p>Unofficial website concept by Lumera Creative, made as a pitch. Not affiliated with or approved by Straight Up Fast Food. Menu and prices follow their printed menu (Oct 2024); food photos are theirs, from straightupfastfood.com.</p>
+  <p>Unofficial website concept by Lumera Creative, made as a pitch. Not affiliated with or approved by Straight Up Fast Food. Menu and prices follow their printed menu (Oct 2024); food photos are theirs, from straightupfastfood.com, retouched with AI; Hoover St, Slauson Ave, Normandie Ave and the Crenshaw Bowl are AI concept images, since their store has no photo of those.</p>
 </footer>
 
 <!-- ORDER DRAWER -->
