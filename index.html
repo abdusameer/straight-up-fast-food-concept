@@ -27,6 +27,7 @@
     <a href="#bowls">Bowls</a>
     <a href="#juice">Juice</a>
     <a href="#streets">The streets</a>
+    <a href="#merch">Merch</a>
     <a href="#truck">The truck</a>
   </nav>
   <button class="cart-btn" type="button" data-open-cart aria-label="Open order, 0 items">
@@ -97,24 +98,26 @@
 </section>
 
 <!-- BOWLS -->
-<section class="bowls" id="bowls" aria-labelledby="bowls-title">
-  <div class="sec-head">
-    <p class="kicker">Smoothie bowls · $14</p>
-    <h2 id="bowls-title">Bowls, built heavy.</h2>
-    <p class="sec-sub">Pick one. Every bowl comes topped with granola, strawberry, blueberry, banana and coconut shreds.</p>
+<section class="sip sip-alt" id="bowls" data-stage="bowl" aria-labelledby="bowls-title">
+  <div class="sip-head">
+    <div>
+      <p class="kicker">Smoothie bowls · $14</p>
+      <h2 id="bowls-title">Bowls, built heavy.</h2>
+    </div>
+    <p>Four bowls, each topped with granola, strawberry, blueberry, banana and coconut.</p>
   </div>
-  <div class="bowl-stage">
-    <div class="bowl-picks" role="radiogroup" aria-label="Pick a bowl" data-bowl-picks></div>
-    <div class="bowl-show">
-      <div class="bowl-photo"><img data-bowl-img alt="" width="760" height="760"></div>
-      <div class="bowl-info">
-        <h3 data-bowl-name></h3>
-        <ul class="toks" data-bowl-ing></ul>
-        <p class="bowl-top">Topped with granola, strawberry, blueberry, banana &amp; coconut</p>
-        <div class="stop-foot"><span class="price">$14</span><button class="btn btn-ink" type="button" data-add-bowl>Add to order</button></div>
-      </div>
+  <div class="sip-stage">
+    <p class="sip-word" data-bowl-word aria-hidden="true"></p>
+    <img class="sip-cup" data-bowl-img src="" width="900" height="900" alt="">
+    <div class="sip-info" aria-live="polite">
+      <div class="sip-title"><h3 class="sign" data-bowl-name></h3><p class="sip-meta" data-bowl-meta></p></div>
+      <ul class="toks" data-bowl-ing></ul>
+      <p class="stage-note">Topped with granola, strawberry, blueberry, banana &amp; coconut.</p>
+      <div class="sip-btns"><button type="button" class="btn btn-ink" data-bowl-add>Add to order</button></div>
     </div>
   </div>
+  <div class="sip-shelf" data-bowl-shelf></div>
+  <p class="fine sip-fine">Bowl photos are retouched from Straight Up's own product shots.</p>
 </section>
 
 <!-- JUICE -->
@@ -171,6 +174,35 @@
       </div>
     </aside>
   </div>
+</section>
+
+<!-- MERCH -->
+<section class="sip sip-alt" id="merch" data-stage="m" aria-labelledby="merch-title">
+  <div class="sip-head">
+    <div>
+      <p class="kicker">Merch · from the Straight Up shop</p>
+      <h2 id="merch-title">Wear the truck.</h2>
+    </div>
+    <p>Tees and a tote from Straight Up's own shop. Add one to your order and grab it at the window.</p>
+  </div>
+  <div class="sip-stage">
+    <p class="sip-word" data-m-word aria-hidden="true"></p>
+    <img class="sip-cup" data-m-img src="" width="900" height="900" alt="">
+    <div class="sip-info" aria-live="polite">
+      <div class="sip-title"><h3 class="sign" data-m-name></h3><p class="sip-meta" data-m-meta></p></div>
+      <p class="stage-desc" data-m-desc></p>
+      <div class="pills" data-m-views role="group" aria-label="Side"></div>
+      <div class="pills" data-m-colors role="group" aria-label="Color"></div>
+      <div class="pills sizes" data-m-sizes role="group" aria-label="Size"></div>
+      <p class="stage-warn" data-m-note aria-live="assertive"></p>
+      <div class="sip-btns">
+        <button type="button" class="btn btn-ink" data-m-add>Add to order</button>
+        <a class="sip-own" data-m-shop href="https://straightupfastfood.com" target="_blank" rel="noopener">See it in their shop</a>
+      </div>
+    </div>
+  </div>
+  <div class="sip-shelf" data-m-shelf></div>
+  <p class="fine sip-fine">Items, photos and prices from straightupfastfood.com. Ordering here is a demo.</p>
 </section>
 
 <!-- MISSION -->

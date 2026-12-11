@@ -152,7 +152,7 @@
 
   /* ---------- SMOOTHIE STAGE (big cup + shelf, AGIIT-style) ---------- */
   const KINDS = [['green', 'Green'], ['berry', 'Berry'], ['sweet', 'Sweet & soothing']];
-  const sip = $('.sip');
+  const sip = $('#smoothies');
   const sipCup = $('[data-sip-cup]');
   const shelf = $('[data-sip-shelf]');
   // the big faint word: the street name without its suffix
@@ -181,7 +181,7 @@
     const dir = next >= prev ? 1 : -1;
     sipId = id;
     shelfCups.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.sip === id)));
-    const info = $$('.sip-info > *, .sip-served');
+    const info = $$('.sip-info > *, .sip-served', sip);
     if (quiet || reduce) { paintSip(s); return; }
     const out = sipCup.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-60 * dir}px) rotate(${-8 * dir}deg)`, opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
     info.forEach(el => el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 180, fill: 'forwards' }));
@@ -395,34 +395,70 @@
     showPair();
   });
 
-  /* ---------- BOWLS: a pick-one stage ---------- */
-  const bowlsSec = $('#bowls');
-  let bowl = BOWLS[0];
-  $('[data-bowl-picks]').innerHTML = BOWLS.map((b, i) => `
-    <button type="button" role="radio" aria-checked="${i === 0}" data-bowl="${b.id}" style="--c:${b.c}">
-      <img src="img/m/${b.id}.webp" alt="" width="96" height="96" loading="lazy"><span>${esc(b.name)}</span>
-    </button>`).join('');
-  function pickBowl(id, quiet) {
-    const b = BOWLS.find(x => x.id === id); if (!b) return;
-    const dir = BOWLS.indexOf(b) >= BOWLS.indexOf(bowl) ? 1 : -1;
-    const changed = b !== bowl; bowl = b;
-    $$('[data-bowl]').forEach(x => x.setAttribute('aria-checked', x.dataset.bowl === id));
-    bowlsSec.style.setProperty('--stage', tint(b.c, 22));
-    bowlsSec.style.setProperty('--cup', b.c);
-    const img = $('[data-bowl-img]'); img.src = `img/m/${b.id}.webp`; img.alt = b.name;
-    $('[data-bowl-name]').textContent = b.name;
-    $('[data-bowl-ing]').innerHTML = tokens(RECIPE[b.id]);
-    if (!quiet && changed) bounceIn(img, dir);
+  /* ---------- shared stage (bowls + merch use the smoothie stage's layout) ---------- */
+  function makeStage({ sec, items, big, small, word, paint, after }) {
+    const pre = sec.dataset.stage;
+    const img = $(`[data-${pre}-img]`, sec), shelfEl = $(`[data-${pre}-shelf]`, sec);
+    shelfEl.innerHTML = `<div class="cup-group"><div class="cup-row">${items.map(it => `<button type="button" class="cup" data-pick="${it.id}" aria-pressed="false" style="--cup:${it.c}"><img src="${small(it)}" width="160" height="160" alt="" loading="lazy" decoding="async"><span>${esc(it.name)}</span><b>${money(it.price)}</b></button>`).join('')}</div></div>`;
+    const cups = $$('.cup', shelfEl);
+    let cur = null;
+    const apply = it => {
+      sec.style.setProperty('--dc', tint(it.c, 26)); sec.style.setProperty('--cup', it.c);
+      img.src = big(it); img.alt = it.name;
+      $(`[data-${pre}-word]`, sec).textContent = word(it);
+      $(`[data-${pre}-name]`, sec).textContent = it.name;
+      paint(it);
+    };
+    function show(id, quiet) {
+      const it = items.find(x => x.id === id); if (!it || it === cur) return;
+      const dir = items.indexOf(it) >= items.indexOf(cur) ? 1 : -1;
+      cur = it;
+      cups.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.pick === id)));
+      const info = $$('.sip-info > *', sec);
+      if (quiet || reduce) { apply(it); after && after(it); return; }
+      const out = img.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-60 * dir}px) rotate(${-8 * dir}deg)`, opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+      info.forEach(el => el.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 180, fill: 'forwards' }));
+      const pre2 = new Image(); pre2.src = big(it);
+      Promise.all([out.finished, pre2.decode().catch(() => {})]).then(() => {
+        apply(it);
+        img.getAnimations().forEach(a => a.cancel());
+        img.animate([{ transform: `translate(${60 * dir}px, 30px) rotate(${8 * dir}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: BOUNCE });
+        $(`[data-${pre}-word]`, sec).animate([{ transform: `translate(calc(-50% + ${6 * dir}%), -50%)`, opacity: 0 }, { transform: 'translate(-50%, -50%)', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        info.forEach((el, i) => { el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 60 + i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+        $$('.tok', sec).forEach((t, i) => t.animate([{ opacity: 0, transform: 'translateY(-18px) scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 140 + i * 45, easing: BOUNCE, fill: 'backwards' }));
+        after && after(it);
+      });
+    }
+    cups.forEach(c => {
+      c.addEventListener('click', () => show(c.dataset.pick));
+      c.addEventListener('pointerenter', () => { const i = new Image(); i.src = big(items.find(x => x.id === c.dataset.pick)); }, { once: true });
+    });
+    return { show, get cur() { return cur; }, img, cups };
   }
-  $('[data-bowl-picks]').addEventListener('click', e => { const b = e.target.closest('[data-bowl]'); if (b) pickBowl(b.dataset.bowl); });
-  $('[data-bowl-picks]').addEventListener('keydown', e => {
-    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
-    e.preventDefault();
-    const i = (BOWLS.indexOf(bowl) + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + BOWLS.length) % BOWLS.length;
-    pickBowl(BOWLS[i].id); $(`[data-bowl="${BOWLS[i].id}"]`).focus();
+  // swap just the big picture (front/back, colour) with a small flip
+  function swapImg(img, src) {
+    if (reduce) { img.src = src; return; }
+    const p = new Image(); p.src = src;
+    img.animate([{ transform: 'none' }, { transform: 'rotateY(90deg)' }], { duration: 160, easing: 'ease-in', fill: 'forwards' }).finished
+      .then(() => p.decode().catch(() => {}))
+      .then(() => { img.src = src; img.getAnimations().forEach(a => a.cancel()); img.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'none' }], { duration: 420, easing: BOUNCE }); });
+  }
+
+  /* ---------- BOWLS ---------- */
+  const bowlStage = makeStage({
+    sec: $('#bowls'),
+    items: BOWLS.map(b => ({ ...b, price: 14 })),
+    big: b => `img/bowlcut/${b.id.replace('-bowl', '')}.webp`,
+    small: b => `img/bowlcut/${b.id.replace('-bowl', '')}-s.webp`,
+    word: b => b.name.replace(/\s*Bowl$/, '').replace('Dragonfruit', 'Pitaya'),
+    paint: b => { $('[data-bowl-meta]').textContent = 'Smoothie bowl · $14'; $('[data-bowl-ing]').innerHTML = tokens(RECIPE[b.id]); }
   });
-  $('[data-add-bowl]').addEventListener('click', () => addItem({ name: bowl.name, price: 14 }));
-  pickBowl(bowl.id, true);
+  $('[data-bowl-add]').addEventListener('click', e => {
+    addItem({ name: bowlStage.cur.name, price: 14 });
+    const b = e.currentTarget; b.textContent = 'Added ✓'; setTimeout(() => { b.textContent = 'Add to order'; }, 1400);
+  });
+  bowlStage.show('acai-bowl', true);
+
 
   /* ---------- JUICE SHELF ---------- */
   $('[data-shelf]').innerHTML = JUICES.map(j => `
@@ -704,6 +740,69 @@
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
+
+  /* ---------- MERCH ---------- */
+  const SHOP = 'https://straightupfastfood.com/products/';
+  const MERCH = [
+    { id: 'earth', name: 'Earth Day Tee', word: 'Earth', price: 49.99, c: '#3f7fc4',
+      desc: 'Love it, save it, keep it: a smiling globe across the back, a small one on the chest.',
+      views: [['earth-back', 'Back'], ['earth-front', 'Front']], sizes: ['S', 'M', 'L', 'XL', '2XL'], h: 'straight-up-fast-food-x-earth-day-t-shirt' },
+    { id: 'yelo', name: 'Yelo Hill Collab Tee', word: 'Yelo Hill', price: 45, c: '#1c9cc4',
+      desc: 'Limited collab with Yelo Hill, made to go with the Genie in a Bottle superfood juice.',
+      views: [['yelo-2', 'Back'], ['yelo-1', 'Front']], sizes: ['S', 'M', 'L', 'XL', '2X', '3X'], h: 'straight-up-fast-food-x-yelo-hill-collab' },
+    { id: 'program', name: 'Program Tee', word: 'Program', price: 45, c: '#3b4a33',
+      desc: 'A Black Panther Party–inspired graphic, for the people, on a crème tee.',
+      views: [['program', 'Front']], sizes: ['S', 'M', 'L', 'XL', '2X'], h: 'straight-up-fast-food-program' },
+    { id: 'ordersup', name: '“Orders Up” Tee', word: 'Orders Up', price: 30, c: '#e08a1e',
+      desc: 'The original Straight Up tee. Heather grey is 90/10 ringspun cotton/poly.',
+      colors: [['Heather Grey', 'ordersup-1', '#b8b8b6'], ['Black', 'ordersup-2', '#141414']], sizes: ['S', 'M', 'L', 'XL', '2X'], h: 'straight-up-fast-food-s-orders-up-tee' },
+    { id: 'tote', name: 'Tote Bag', word: 'Tote', price: 25, c: '#9a7a46',
+      desc: 'The cup logo, big, on a cream canvas tote. One size.',
+      views: [['tote', 'Front']], h: 'tote-bag' }
+  ];
+  const mSec = $('#merch');
+  let mSize = null, mColor = null, mView = 0;
+  const mFile = m => m.colors ? m.colors.find(c => c[0] === mColor)[1] : m.views[mView][0];
+  const pill = (attr, v, on, label, sw) => `<button type="button" class="pill${sw ? ' pill-sw' : ''}" ${attr}="${esc(v)}" aria-pressed="${on}"${sw ? ` style="--sw:${sw}"` : ''}>${esc(label)}</button>`;
+  function mPills(m) {
+    $('[data-m-views]').innerHTML = m.views && m.views.length > 1 ? m.views.map(([, l], i) => pill('data-v', i, i === mView, l)).join('') : '';
+    $('[data-m-colors]').innerHTML = m.colors ? m.colors.map(([n, , sw]) => pill('data-c', n, n === mColor, n, sw)).join('') : '';
+    $('[data-m-sizes]').innerHTML = m.sizes ? m.sizes.map(s => pill('data-s', s, s === mSize, s)).join('') : '';
+    $('[data-m-note]').textContent = '';
+  }
+  const merchStage = makeStage({
+    sec: mSec, items: MERCH,
+    big: m => `img/merchcut/${m.colors ? m.colors[0][1] : m.views[0][0]}.webp`,
+    small: m => `img/merchcut/${m.colors ? m.colors[0][1] : m.views[0][0]}-s.webp`,
+    word: m => m.word,
+    paint: m => {
+      mSize = null; mView = 0; mColor = m.colors ? m.colors[0][0] : null;
+      $('[data-m-meta]').textContent = money(m.price) + (m.sizes ? '' : ' · One size');
+      $('[data-m-desc]').textContent = m.desc;
+      $('[data-m-shop]').href = SHOP + m.h;
+      mPills(m);
+    }
+  });
+  mSec.addEventListener('click', e => {
+    const b = e.target.closest('.pill'); if (!b) return;
+    const m = merchStage.cur;
+    if (b.dataset.v != null) { mView = +b.dataset.v; mPills(m); swapImg(merchStage.img, `img/merchcut/${mFile(m)}.webp`); }
+    else if (b.dataset.c != null) {
+      mColor = b.dataset.c; mPills(m); swapImg(merchStage.img, `img/merchcut/${mFile(m)}.webp`);
+      $(`.cup[data-pick="${m.id}"] img`, mSec).src = `img/merchcut/${mFile(m)}-s.webp`;
+    } else if (b.dataset.s != null) { mSize = b.dataset.s; mPills(m); }
+  });
+  $('[data-m-add]').addEventListener('click', e => {
+    const m = merchStage.cur;
+    if (m.sizes && !mSize) {
+      $('[data-m-note]').textContent = 'Pick a size first.';
+      if (!reduce) $('[data-m-sizes]').animate([{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 260 });
+      return;
+    }
+    addItem({ name: m.name, detail: [mSize && `Size ${mSize}`, mColor].filter(Boolean).join(' · '), price: m.price });
+    const b = e.currentTarget; b.textContent = 'Added ✓'; setTimeout(() => { b.textContent = 'Add to order'; }, 1400);
+  });
+  merchStage.show('earth', true);
 
   /* ---------- REVEAL ---------- */
   const io = new IntersectionObserver(es => es.forEach(en => {
