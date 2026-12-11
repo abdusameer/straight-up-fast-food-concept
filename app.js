@@ -1,0 +1,449 @@
+/* Straight Up Fast Food · website concept (unofficial, Lumera Creative)
+   Menu data follows the printed menu graphic on straightupfastfood.com (Oct 2024). */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const money = n => '$' + (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------- MENU ---------- */
+  // axis: v = runs north–south (x position), h = runs east–west (y position)
+  const SMOOTHIES = [
+    { id: 'crenshaw-blvd', name: 'Crenshaw Blvd', g: 'sweet', axis: 'v', at: 205, img: 1, ing: 'Cacao powder, granola, banana, dates, almond butter, almond milk, cold brew' },
+    { id: 'arlington-ave', name: 'Arlington Ave', g: 'green', axis: 'v', at: 280, img: 1, ing: 'Spinach, kale, apple, banana, celery, pineapple' },
+    { id: 'st-andrews', name: 'St Andrews', g: 'green', axis: 'v', at: 350, img: 1, ing: 'Spinach, kale, cacao nibs, almond butter, spirulina, dates, plant-based protein' },
+    { id: 'western-ave', name: 'Western Ave', g: 'green', axis: 'v', at: 420, img: 1, ing: 'Spinach, spirulina, apple, banana, almond milk' },
+    { id: 'denker-blvd', name: 'Denker Blvd', g: 'berry', axis: 'v', at: 488, img: 1, ing: 'Blackberry, strawberry, blueberry, banana, almond milk' },
+    { id: 'normandie-ave', name: 'Normandie Ave', g: 'green', axis: 'v', at: 555, img: 0, ing: 'Spinach, celery, apple, banana, almond milk' },
+    { id: 'vermont-ave', name: 'Vermont Ave', g: 'green', axis: 'v', at: 632, img: 1, ing: 'Kale, apple, pineapple, granola, banana' },
+    { id: 'hoover-street', name: 'Hoover Street', g: 'sweet', axis: 'v', at: 706, img: 0, ing: 'Blueberry, granola, kale, banana, almond butter, plant-based protein, almond milk' },
+    { id: 'figueroa-street', name: 'Figueroa Street', g: 'berry', axis: 'v', at: 790, img: 1, ing: 'Apple, açaí, banana, blueberry, strawberry' },
+    { id: 'main-street', name: 'Main Street', g: 'berry', axis: 'v', at: 870, img: 1, ing: 'Strawberry, mango, banana, plant-based protein, almond milk' },
+    { id: 'broadway', name: 'Broadway', g: 'sweet', axis: 'v', at: 945, img: 1, ing: 'Orange, banana, pineapple, mango' },
+    { id: 'pico-blvd', name: 'Pico Blvd', g: 'sweet', axis: 'h', at: 80, img: 1, ing: 'Horchata-inspired: cacao nibs, granola, banana, vanilla, cinnamon, dates, rice milk' },
+    { id: 'washington-blvd', name: 'Washington Blvd', g: 'berry', axis: 'h', at: 180, img: 1, ing: 'Açaí, blueberry, strawberry, banana, almond milk' },
+    { id: 'adams-blvd', name: 'Adams Blvd', g: 'sweet', axis: 'h', at: 300, img: 1, ing: 'Strawberry, banana, apple, granola, almond milk' },
+    { id: 'jefferson-blvd', name: 'Jefferson Blvd', g: 'berry', axis: 'h', at: 400, img: 1, ing: 'Blackberry, açaí, apple, strawberry, banana' },
+    { id: 'slauson-ave', name: 'Slauson Ave', g: 'sweet', axis: 'h', at: 640, img: 0, ing: 'Blueberry, granola, spinach, banana, almond butter, E3 Live Blue Majik, almond milk' }
+  ];
+  const GROUP = { green: 'Green smoothie', berry: 'Berry smoothie', sweet: 'Sweet & soothing smoothie' };
+
+  const BOWLS = [
+    { id: 'acai-bowl', name: 'Açaí Bowl', img: 1, ing: 'Banana, açaí, strawberry, blueberry', tint: '#5b2140' },
+    { id: 'dragonfruit-bowl', name: 'Dragonfruit Bowl', img: 1, ing: 'Banana, dragonfruit (pitaya), strawberry, blueberry', tint: '#c2266b' },
+    { id: 'crenshaw-bowl', name: 'Crenshaw Bowl', img: 0, ing: 'Banana, açaí, cacao powder, dates, granola, cold brew, almond milk', tint: '#4a2a1c' },
+    { id: 'pico-bowl', name: 'Pico Bowl', img: 1, ing: 'Horchata-inspired: banana, açaí, cinnamon, vanilla, granola, dates, cacao powder, rice milk', tint: '#8a5a33' }
+  ];
+
+  const JUICES = [
+    { n: 1, ing: 'Pineapple, apple, ginger, lime', c: '#f1c33f' },
+    { n: 2, ing: 'Strawberry, apple, lemon, lime', c: '#e2475c' },
+    { n: 3, ing: 'Carrot, apple, ginger, lemon', c: '#ef7d1f' },
+    { n: 4, ing: 'Green apple, lemon, ginger', c: '#b9d23a' },
+    { n: 5, ing: 'Cucumber, pineapple, green apple, mint', c: '#93cf74' },
+    { n: 6, ing: 'Spinach, kale, celery, cucumber, apple', c: '#2f7d33' },
+    { n: 7, ing: 'Carrot, apple, beet, lemon', c: '#a3243a' }
+  ];
+
+  const BASES = ['As made', 'Almond', 'Oat', 'Coconut', 'Rice'];
+
+  /* ---------- MAP ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs = {}, parent) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(el);
+    return el;
+  };
+  const map = $('.map');
+  const blocks = $('.blocks', map);
+  const streets = $('.streets', map);
+
+  // faint neighborhood grid
+  for (let x = 20; x < 1000; x += 42) svgEl('line', { x1: x, y1: 20, x2: x, y2: 700, class: 'minor' }, blocks);
+  for (let y = 40; y < 720; y += 42) svgEl('line', { x1: 20, y1: y, x2: 980, y2: y, class: 'minor' }, blocks);
+
+  const H = SMOOTHIES.filter(s => s.axis === 'h');
+  const V = SMOOTHIES.filter(s => s.axis === 'v');
+  [...H, ...V].forEach(s => {
+    const g = svgEl('g', { class: `st g-${s.g}`, 'data-id': s.id, tabindex: 0, role: 'button', 'aria-label': `${s.name}, ${GROUP[s.g]}` }, streets);
+    const line = s.axis === 'v'
+      ? { x1: s.at, y1: 24, x2: s.at, y2: 700 }
+      : { x1: 24, y1: s.at, x2: 976, y2: s.at };
+    svgEl('line', { ...line, class: 'hit' }, g);
+    svgEl('line', { ...line, class: 'road' }, g);
+    const t = svgEl('text', { class: 'st-label' }, g);
+    t.textContent = s.name.toUpperCase();
+    if (s.axis === 'v') {
+      t.setAttribute('transform', `translate(${s.at - 7} 290) rotate(-90)`);
+    } else {
+      t.setAttribute('x', 22);
+      t.setAttribute('y', s.at - 10);
+    }
+  });
+  // the "further south" break, drawn over the streets
+  const gapG = svgEl('g', { 'aria-hidden': 'true', class: 'gap-g' }, map);
+  svgEl('rect', { x: 0, y: 490, width: 1000, height: 62, class: 'gap' }, gapG);
+  svgEl('path', { d: 'M0 490 ' + Array.from({ length: 25 }, () => 'l20 -6 l20 6').join(' '), class: 'gap-edge' }, gapG);
+  svgEl('path', { d: 'M0 552 ' + Array.from({ length: 25 }, () => 'l20 6 l20 -6').join(' '), class: 'gap-edge' }, gapG);
+  const gt = svgEl('text', { x: 500, y: 527, class: 'gap-label', 'text-anchor': 'middle' }, gapG);
+  gt.textContent = 'further south';
+  // truck pin above everything
+  map.appendChild($('.truck-pin', map));
+
+  /* ---------- STOP PANEL ---------- */
+  const stop = $('.stop');
+  const stopImg = $('.stop-photo img', stop);
+  let current = SMOOTHIES.find(s => s.id === 'western-ave');
+  let base = 'As made';
+  const addons = new Set();
+
+  const baseBox = $('[data-base]');
+  baseBox.innerHTML = BASES.map(b => `<button type="button" aria-pressed="${b === base}">${b}</button>`).join('');
+
+  function selectStreet(id, { scroll = false } = {}) {
+    const s = SMOOTHIES.find(x => x.id === id);
+    if (!s) return;
+    current = s;
+    $$('.st', map).forEach(g => g.classList.toggle('on', g.dataset.id === id));
+    $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id));
+    map.classList.add('has-on');
+    stop.dataset.g = s.g;
+    $('[data-s=name]', stop).textContent = s.name;
+    $('[data-s=group]', stop).textContent = GROUP[s.g];
+    $('[data-s=ing]', stop).textContent = s.ing;
+    stop.classList.toggle('no-photo', !s.img);
+    if (s.img) { stopImg.src = `img/m/${s.id}.webp`; stopImg.alt = `${s.name} smoothie`; }
+    else { stopImg.removeAttribute('src'); stopImg.alt = ''; }
+    stop.classList.remove('pop'); void stop.offsetWidth; stop.classList.add('pop');
+    if (scroll && matchMedia('(max-width: 900px)').matches) stop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  streets.addEventListener('click', e => {
+    const g = e.target.closest('.st'); if (g) selectStreet(g.dataset.id, { scroll: true });
+  });
+  streets.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const g = e.target.closest('.st'); if (!g) return;
+    e.preventDefault(); selectStreet(g.dataset.id, { scroll: true });
+  });
+
+  // grouped chip list
+  ['green', 'berry', 'sweet'].forEach(gr => {
+    $(`[data-list=${gr}]`).innerHTML = SMOOTHIES.filter(s => s.g === gr)
+      .map(s => `<button type="button" data-pick="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join('');
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-pick]'); if (b) selectStreet(b.dataset.pick, { scroll: true });
+  });
+
+  baseBox.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    base = b.textContent;
+    $$('button', baseBox).forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  $('[data-addons]').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    on ? addons.add(b.textContent) : addons.delete(b.textContent);
+  });
+  $('[data-add-smoothie]').addEventListener('click', () => {
+    const detail = [base !== 'As made' ? `${base} milk base` : '', ...addons].filter(Boolean).join(' · ');
+    addItem({ name: `${current.name} smoothie`, price: 12, detail, addons: addons.size });
+    // reset add-ons for the next cup
+    addons.clear();
+    $$('[data-addons] button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  });
+
+  /* ---------- BOWLS ---------- */
+  $('[data-bowls]').innerHTML = BOWLS.map(b => `
+    <article class="bowl" style="--tint:${b.tint}">
+      <div class="bowl-photo">${b.img
+        ? `<img src="img/m/${b.id}.webp" alt="${esc(b.name)}" width="720" height="720" loading="lazy">`
+        : `<span class="stop-nophoto">Photo coming soon</span>`}</div>
+      <h3>${esc(b.name)}</h3>
+      <p>${esc(b.ing)}</p>
+      <div class="stop-foot"><span class="price">$14</span>
+        <button class="btn btn-line" type="button" data-add='${esc(JSON.stringify({ name: b.name, price: 14 }))}'>Add</button></div>
+    </article>`).join('');
+
+  /* ---------- JUICE SHELF ---------- */
+  $('[data-shelf]').innerHTML = JUICES.map(j => `
+    <div class="bottle" role="listitem" style="--c:${j.c}">
+      <button class="bottle-glass" type="button" aria-expanded="false" aria-label="Juice No. ${j.n}: ${esc(j.ing)}">
+        <span class="cap"></span><span class="liquid"></span><span class="tag">No.${j.n}</span>
+      </button>
+      <div class="bottle-info">
+        <p>${esc(j.ing)}</p>
+        <button class="btn btn-line btn-sm" type="button" data-add='${esc(JSON.stringify({ name: `Pressed juice No. ${j.n}`, detail: j.ing, price: 10 }))}'>Add $10</button>
+      </div>
+    </div>`).join('');
+  $('[data-shelf]').addEventListener('click', e => {
+    const g = e.target.closest('.bottle-glass'); if (!g) return;
+    const bottle = g.parentElement;
+    const open = !bottle.classList.contains('open');
+    $$('.bottle').forEach(b => { b.classList.remove('open'); $('.bottle-glass', b).setAttribute('aria-expanded', 'false'); });
+    if (open) { bottle.classList.add('open'); g.setAttribute('aria-expanded', 'true'); }
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    addItem(JSON.parse(b.dataset.add));
+  });
+
+  /* ---------- ORDERING ---------- */
+  const STORE = 'suff-order-v1';
+  const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
+  const state = {
+    cart: saved.cart || [],
+    step: 'cart',
+    when: 'asap', name: saved.name || '', phone: saved.phone || '', note: '', text: true,
+    pay: 'window', tip: 0,
+    last: saved.last || null
+  };
+  const persist = () => {
+    try { localStorage.setItem(STORE, JSON.stringify({ cart: state.cart, name: state.name, phone: state.phone, last: state.last })); } catch {}
+  };
+
+  const drawer = $('[data-drawer]');
+  const body = $('[data-body]');
+  const foot = $('[data-foot]');
+  const toast = $('[data-toast]');
+  let toastT;
+
+  const count = () => state.cart.reduce((n, i) => n + i.qty, 0);
+  const subtotal = () => state.cart.reduce((n, i) => n + i.qty * i.price, 0);
+  const tipAmt = () => Math.round(subtotal() * state.tip) / 100;
+
+  function addItem(item) {
+    const key = `${item.name}|${item.detail || ''}`;
+    const hit = state.cart.find(i => i.key === key);
+    if (hit) hit.qty++; else state.cart.push({ key, qty: 1, detail: '', ...item });
+    persist(); syncCount();
+    clearTimeout(toastT);
+    toast.innerHTML = `<span>Added ${esc(item.name)}</span><button type="button" data-open-cart>View order (${count()})</button>`;
+    toast.classList.add('show');
+    toastT = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  function syncCount() {
+    const n = count();
+    $$('[data-count]').forEach(el => { el.textContent = n; });
+    $('.cart-btn').setAttribute('aria-label', `Open order, ${n} item${n === 1 ? '' : 's'}`);
+    $('.cart-btn').classList.toggle('has', n > 0);
+    document.body.classList.toggle('has-cart', n > 0);
+  }
+
+  // pickup slots: ASAP plus every 15 min for the next 2 hours
+  function slots() {
+    const out = [];
+    const t = new Date(); t.setSeconds(0, 0);
+    t.setMinutes(Math.ceil((t.getMinutes() + 20) / 15) * 15);
+    for (let i = 0; i < 8; i++) {
+      out.push(t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
+      t.setMinutes(t.getMinutes() + 15);
+    }
+    return out;
+  }
+
+  const STEPS = ['cart', 'pickup', 'pay', 'done'];
+  function go(step) {
+    state.step = step;
+    render();
+    body.scrollTop = 0;
+    const f = $('input, button', body); if (f && step !== 'cart') f.focus({ preventScroll: true });
+  }
+
+  function render() {
+    const s = state.step;
+    $$('[data-step-dot]').forEach(li => {
+      const i = STEPS.indexOf(li.dataset.stepDot), cur = STEPS.indexOf(s);
+      li.classList.toggle('on', i === cur); li.classList.toggle('past', i < cur);
+    });
+    $('[data-back]').hidden = !(s === 'pickup' || s === 'pay');
+    $('#drawer-title').textContent = { cart: 'Your order', pickup: 'Pickup', pay: 'Pay', done: 'Order placed' }[s];
+    ({ cart: rCart, pickup: rPickup, pay: rPay, done: rDone })[s]();
+  }
+
+  function rCart() {
+    if (!state.cart.length) {
+      body.innerHTML = `<div class="empty"><p class="bl">Nothing yet.</p><p>Pick a street, grab a bowl, or take a bottle off the shelf.</p>
+        <a class="btn btn-ink" href="#route" data-close-cart>Browse smoothies</a>
+        ${state.last ? `<button class="btn btn-line" type="button" data-track>Track your last order (${esc(state.last.no)})</button>` : ''}</div>`;
+      foot.innerHTML = '';
+      return;
+    }
+    body.innerHTML = `<ul class="lines">${state.cart.map((i, k) => `
+      <li class="line">
+        <div class="line-main"><b>${esc(i.name)}</b>${i.detail ? `<small>${esc(i.detail)}</small>` : ''}</div>
+        <div class="qty" aria-label="Quantity of ${esc(i.name)}">
+          <button type="button" data-q="${k}" data-d="-1" aria-label="One fewer">−</button>
+          <span>${i.qty}</span>
+          <button type="button" data-q="${k}" data-d="1" aria-label="One more">+</button>
+        </div>
+        <span class="line-price">${money(i.qty * i.price)}</span>
+      </li>`).join('')}</ul>
+      ${state.cart.some(i => i.addons) ? '<p class="demo-note">Add-ons are priced at the truck and added at pickup.</p>' : ''}
+      ${!state.cart.some(i => /coconut/i.test(i.name)) ? `<button class="upsell" type="button" data-add='${esc(JSON.stringify({ name: 'Fresh coconut water', price: 8 }))}'>+ Fresh coconut water <span>$8</span></button>` : ''}`;
+    foot.innerHTML = `<div class="total"><span>Subtotal</span><b>${money(subtotal())}</b></div>
+      <button class="btn btn-ink btn-wide" type="button" data-next="pickup">Choose pickup time</button>
+      <a class="btn btn-line btn-wide" href="https://www.doordash.com/store/straight-up-fast-food-los-angeles-31537903/" target="_blank" rel="noopener">Want it delivered? DoorDash</a>`;
+  }
+
+  function rPickup() {
+    const sl = slots();
+    if (state.when !== 'asap' && !sl.includes(state.when)) state.when = 'asap';
+    body.innerHTML = `
+      <fieldset class="opt"><legend>When</legend>
+        <div class="chips chips-time" data-when>
+          <button type="button" data-v="asap" aria-pressed="${state.when === 'asap'}">ASAP <small>about 10–15 min</small></button>
+          ${sl.map(t => `<button type="button" data-v="${t}" aria-pressed="${state.when === t}">${t}</button>`).join('')}
+        </div>
+      </fieldset>
+      <p class="demo-note">Where: the truck at 2600 S Vermont Ave. The truck posts its hours on Instagram; these times are an example.</p>
+      <label class="field"><span>Name for the order</span>
+        <input type="text" data-f="name" autocomplete="given-name" value="${esc(state.name)}" placeholder="So we can call it out" required></label>
+      <label class="field"><span>Phone <small>optional</small></span>
+        <input type="tel" data-f="phone" autocomplete="tel" inputmode="tel" value="${esc(state.phone)}" placeholder="(323) 555-0123"></label>
+      <label class="check"><input type="checkbox" data-f="text" ${state.text ? 'checked' : ''}> Text me when it's ready</label>
+      <label class="field"><span>Note for the truck <small>optional</small></span>
+        <textarea data-f="note" rows="2" placeholder="Allergies, extra ice, no ice…">${esc(state.note)}</textarea></label>`;
+    foot.innerHTML = `<p class="err" data-err hidden>Add a name so the truck can call your order.</p>
+      <button class="btn btn-ink btn-wide" type="button" data-next="pay">Continue to pay</button>`;
+  }
+
+  function rPay() {
+    const st = subtotal();
+    body.innerHTML = `
+      <fieldset class="opt"><legend>Pay with</legend>
+        <div class="pay-opts" data-pay>
+          <button type="button" data-v="window" aria-pressed="${state.pay === 'window'}"><b>Pay at the window</b><small>Card or cash when you pick up</small></button>
+          <button type="button" data-v="online" aria-pressed="${state.pay === 'online'}"><b>Pay online now</b><small>Hand-off to a secure card checkout (not connected in this demo)</small></button>
+        </div>
+      </fieldset>
+      <fieldset class="opt"><legend>Tip the crew</legend>
+        <div class="chips" data-tip>
+          ${[0, 10, 15, 20].map(p => `<button type="button" data-v="${p}" aria-pressed="${state.tip === p}">${p ? p + '%' : 'No tip'}${p ? ` <small>${money(Math.round(st * p) / 100)}</small>` : ''}</button>`).join('')}
+        </div>
+      </fieldset>
+      <div class="summary">
+        <div><span>${count()} item${count() === 1 ? '' : 's'}</span><span>${money(st)}</span></div>
+        <div><span>Tip</span><span>${money(tipAmt())}</span></div>
+        <div><span>Pickup</span><span>${state.when === 'asap' ? 'ASAP' : state.when} · ${esc(state.name)}</span></div>
+        <div class="sum-total"><span>Total</span><span>${money(st + tipAmt())}</span></div>
+      </div>`;
+    foot.innerHTML = `<p class="demo-note">Demo: placing the order sends nothing to the truck.</p>
+      <button class="btn btn-ink btn-wide" type="button" data-place>Place order · ${money(st + tipAmt())}</button>`;
+  }
+
+  let trackT;
+  function rDone() {
+    const o = state.last;
+    if (!o) { go('cart'); return; }
+    const stages = ['Received', 'Blending', 'Ready at the window'];
+    const elapsed = (Date.now() - o.at) / 1000;
+    const stage = Math.min(2, Math.floor(elapsed / 8)); // demo pace: a stage every 8 s
+    body.innerHTML = `
+      <div class="receipt">
+        <p class="kicker">Order number</p>
+        <p class="order-no">${esc(o.no)}</p>
+        <p>${esc(o.name)}, ${o.when === 'asap' ? 'your order is coming up in about 10–15 minutes' : `see you at ${esc(o.when)}`}. 2600 S Vermont Ave.</p>
+        <ol class="track">${stages.map((t, i) => `<li class="${i < stage ? 'past' : i === stage ? 'on' : ''}"><span></span>${t}</li>`).join('')}</ol>
+        <p class="demo-note">${stage < 2 ? 'Demo tracker: it moves on its own every few seconds.' : o.text && o.phone ? `In the live version, a text goes to ${esc(o.phone)} now.` : 'Head to the window and give your name.'}</p>
+        <ul class="lines lines-sm">${o.items.map(i => `<li class="line"><div class="line-main"><b>${i.qty} × ${esc(i.name)}</b>${i.detail ? `<small>${esc(i.detail)}</small>` : ''}</div><span class="line-price">${money(i.qty * i.price)}</span></li>`).join('')}</ul>
+        <div class="summary"><div class="sum-total"><span>${o.pay === 'window' ? 'Due at the window' : 'Paid online (demo)'}</span><span>${money(o.total)}</span></div></div>
+      </div>`;
+    foot.innerHTML = `<button class="btn btn-line btn-wide" type="button" data-new>Start a new order</button>`;
+    clearTimeout(trackT);
+    if (stage < 2 && !drawer.hidden) trackT = setTimeout(() => { if (state.step === 'done') rDone(); }, 1000);
+  }
+
+  // events inside the drawer
+  drawer.addEventListener('click', e => {
+    const q = e.target.closest('[data-q]');
+    if (q) {
+      const it = state.cart[+q.dataset.q];
+      it.qty += +q.dataset.d;
+      if (it.qty <= 0) state.cart.splice(+q.dataset.q, 1);
+      persist(); syncCount(); render(); return;
+    }
+    const pick = (sel, key, cast = v => v) => {
+      const b = e.target.closest(`${sel} button`); if (!b) return false;
+      state[key] = cast(b.dataset.v); render(); return true;
+    };
+    if (pick('[data-when]', 'when') || pick('[data-pay]', 'pay') || pick('[data-tip]', 'tip', Number)) return;
+
+    const nx = e.target.closest('[data-next]');
+    if (nx) {
+      if (nx.dataset.next === 'pay') {
+        if (!state.name.trim()) {
+          $('[data-err]').hidden = false;
+          $('[data-f=name]').focus(); return;
+        }
+      }
+      go(nx.dataset.next); return;
+    }
+    if (e.target.closest('[data-back]')) { go(STEPS[STEPS.indexOf(state.step) - 1]); return; }
+    if (e.target.closest('[data-place]')) {
+      state.last = {
+        no: 'SU-' + String(Math.floor(1000 + Math.random() * 9000)),
+        at: Date.now(), items: state.cart.map(i => ({ ...i })),
+        name: state.name.trim(), phone: state.phone.trim(), text: state.text,
+        when: state.when, pay: state.pay, total: subtotal() + tipAmt()
+      };
+      state.cart = []; state.tip = 0; state.note = '';
+      persist(); syncCount(); go('done'); return;
+    }
+    if (e.target.closest('[data-track]')) { go('done'); return; }
+    if (e.target.closest('[data-new]')) { state.last = null; persist(); go('cart'); }
+  });
+  drawer.addEventListener('input', e => {
+    const f = e.target.dataset.f; if (!f) return;
+    state[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    if (f === 'name' && state.name.trim()) { const er = $('[data-err]'); if (er) er.hidden = true; }
+    persist();
+  });
+
+  let lastFocus;
+  function openCart() {
+    lastFocus = document.activeElement;
+    if (state.step === 'done' && !state.last) state.step = 'cart';
+    drawer.hidden = false;
+    requestAnimationFrame(() => drawer.classList.add('open'));
+    document.documentElement.classList.add('locked');
+    render();
+    $('.x', drawer).focus({ preventScroll: true });
+  }
+  function closeCart() {
+    drawer.classList.remove('open');
+    document.documentElement.classList.remove('locked');
+    clearTimeout(trackT);
+    setTimeout(() => { drawer.hidden = true; }, 280);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-open-cart]')) { toast.classList.remove('show'); openCart(); }
+    else if (e.target.closest('[data-close-cart]')) closeCart();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !drawer.hidden) closeCart();
+    if (e.key === 'Tab' && !drawer.hidden) { // keep focus in the drawer
+      const f = $$('button:not([hidden]), a[href], input, textarea', $('.drawer-panel')).filter(x => x.offsetParent);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* ---------- REVEAL ---------- */
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  $$('.sec-head, .bowl, .bottle, .mission, .truck-card, .cater').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+  selectStreet('western-ave');
+  syncCount();
+  if (location.hash === '#order') openCart();
+})();

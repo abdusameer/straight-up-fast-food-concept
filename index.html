@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Straight Up Fast Food · website concept</title>
+<meta name="description" content="Unofficial website concept for Straight Up Fast Food, an organic smoothie, bowl and pressed-juice truck at 2600 S Vermont Ave, Los Angeles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="disclose" role="note">
+  Unofficial concept by Lumera Creative. Not made or approved by Straight Up Fast Food. Ordering here is a demo; real orders go through <a href="https://www.doordash.com/store/straight-up-fast-food-los-angeles-31537903/" target="_blank" rel="noopener">DoorDash</a>.
+</div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Straight Up Fast Food, top of page">
+    <img src="img/logo.webp" alt="" width="52" height="52">
+    <span class="brand-word"><span class="bl">Straight Up</span> <small>Fast Food</small></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#route">Smoothies</a>
+    <a href="#bowls">Bowls</a>
+    <a href="#juice">Juice</a>
+    <a href="#truck">The truck</a>
+  </nav>
+  <button class="cart-btn" type="button" data-open-cart aria-label="Open order, 0 items">
+    Order <span class="cart-count" data-count>0</span>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kicker">Food truck · 2600 S Vermont Ave · Est. 2019</p>
+    <h1 id="hero-title">
+      <span class="h-line">Fast food,</span>
+      <span class="h-line"><span class="bl">straight up</span></span>
+      <span class="h-line">organic.</span>
+    </h1>
+    <p class="lede">Smoothies named for the streets of South L.A., açaí bowls and cold-pressed juice. Every fruit and vegetable is certified organic, poured out of a truck on Vermont.</p>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="#route">Find your street</a>
+      <a class="btn btn-line" href="https://www.doordash.com/store/straight-up-fast-food-los-angeles-31537903/" target="_blank" rel="noopener">Delivery on DoorDash</a>
+    </div>
+  </div>
+  <figure class="hero-cup">
+    <div class="sign sign-hero" aria-hidden="true"><span>Broadway</span></div>
+    <img src="img/m/broadway.webp" alt="Broadway smoothie in a Straight Up Fast Food cup: orange, banana, pineapple and mango" width="720" height="720" fetchpriority="high">
+  </figure>
+  <ul class="hero-facts" aria-label="At a glance">
+    <li><b>16</b><span>smoothies, one per street</span></li>
+    <li><b>100%</b><span>certified organic produce</span></li>
+    <li><b>$12</b><span>any smoothie, any street</span></li>
+  </ul>
+</section>
+
+<!-- THE ROUTE -->
+<section class="route" id="route" aria-labelledby="route-title">
+  <div class="sec-head">
+    <p class="kicker">Organic smoothies · $12</p>
+    <h2 id="route-title">Every smoothie is a street.</h2>
+    <p class="sec-sub">Tap a street on the map. Each line is colored by kind: green, berry, or sweet and soothing. The truck sits on Vermont, just south of Adams.</p>
+  </div>
+
+  <div class="route-grid">
+    <div class="map-wrap">
+      <svg class="map" viewBox="0 0 1000 720" role="img" aria-labelledby="map-t">
+        <title id="map-t">Schematic map of South Los Angeles streets that name Straight Up smoothies. Not to scale.</title>
+        <g class="blocks" aria-hidden="true"></g>
+        <g class="streets"></g>
+        <g class="truck-pin" aria-hidden="true" transform="translate(632 318)">
+          <circle r="22" class="pin-pulse"/>
+          <circle r="13" class="pin-dot"/>
+          <text x="22" y="40" class="pin-label">2600 S Vermont · the truck</text>
+        </g>
+      </svg>
+      <p class="map-note">Schematic, not to scale. Slauson is a couple of miles further south than drawn.</p>
+    </div>
+
+    <article class="stop" aria-live="polite">
+      <div class="stop-photo"><img alt="" width="720" height="720"><span class="stop-nophoto">Photo coming soon</span></div>
+      <div class="stop-body">
+        <div class="sign sign-stop"><span data-s="name">Western Ave</span></div>
+        <p class="stop-group" data-s="group">Green</p>
+        <p class="stop-ing" data-s="ing"></p>
+        <fieldset class="opt">
+          <legend>Base</legend>
+          <div class="chips" data-base>
+            <button type="button" aria-pressed="true">Almond</button>
+            <button type="button" aria-pressed="false">Oat</button>
+            <button type="button" aria-pressed="false">Coconut</button>
+            <button type="button" aria-pressed="false">Rice</button>
+          </div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Add-ons <small>priced at the truck</small></legend>
+          <div class="chips" data-addons>
+            <button type="button" aria-pressed="false">Sea moss</button>
+            <button type="button" aria-pressed="false">Goji berries</button>
+            <button type="button" aria-pressed="false">Plant protein</button>
+            <button type="button" aria-pressed="false">Almond butter</button>
+            <button type="button" aria-pressed="false">Granola</button>
+            <button type="button" aria-pressed="false">Spirulina</button>
+            <button type="button" aria-pressed="false">Blue Majik</button>
+            <button type="button" aria-pressed="false">Dates</button>
+          </div>
+        </fieldset>
+        <div class="stop-foot">
+          <span class="price">$12</span>
+          <button class="btn btn-ink" type="button" data-add-smoothie>Add to order</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="street-list" aria-label="All smoothies">
+    <div class="sl-col"><h3 class="g-green">Green</h3><div class="chips" data-list="green"></div></div>
+    <div class="sl-col"><h3 class="g-berry">Berry</h3><div class="chips" data-list="berry"></div></div>
+    <div class="sl-col"><h3 class="g-sweet">Sweet &amp; soothing</h3><div class="chips" data-list="sweet"></div></div>
+  </div>
+</section>
+
+<!-- BOWLS -->
+<section class="bowls" id="bowls" aria-labelledby="bowls-title">
+  <div class="sec-head">
+    <p class="kicker">Smoothie bowls · $14</p>
+    <h2 id="bowls-title">Bowls, built heavy.</h2>
+    <p class="sec-sub">Every bowl comes topped with granola, strawberry, blueberry, banana and coconut shreds.</p>
+  </div>
+  <div class="bowl-row" data-bowls></div>
+</section>
+
+<!-- JUICE -->
+<section class="juice" id="juice" aria-labelledby="juice-title">
+  <div class="sec-head">
+    <p class="kicker">Organic cold-pressed juice · $10</p>
+    <h2 id="juice-title">Pressed every morning.</h2>
+    <p class="sec-sub">Juices are pressed ahead and bottled, so they come as they are: no add-ons. Tap a bottle to see what's inside.</p>
+  </div>
+  <div class="shelf" data-shelf role="list"></div>
+  <div class="juice-extra">
+    <div class="extra-card">
+      <h3>Fresh coconut water</h3>
+      <p>Straight from the coconut.</p>
+      <div class="stop-foot"><span class="price">$8</span><button class="btn btn-line" type="button" data-add='{"name":"Fresh coconut water","price":8}'>Add</button></div>
+    </div>
+    <div class="extra-card extra-cleanse">
+      <h3>3-Day Cleanse</h3>
+      <p>Three days of cold-pressed juice to reset, energize and nourish.</p>
+      <div class="stop-foot"><span class="price">$144</span><button class="btn btn-ink" type="button" data-add='{"name":"3-Day Cleanse","price":144}'>Add</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" aria-labelledby="mission-title">
+  <p class="kicker">Why a truck on Vermont</p>
+  <h2 id="mission-title">Organic food belongs in South L.A. too.</h2>
+  <div class="mission-cols">
+    <p>Founder Senter started Straight Up Fast Food in 2019 to bring organic, high-end food to neighborhoods where it has been hard to find, and to teach people about eating whole foods along the way.</p>
+    <p>Organic costs more to grow and to buy. Straight Up keeps it within reach by buying carefully, working with local farmers and running lean, so the fast option on the block can also be the clean one.</p>
+  </div>
+  <ul class="press" aria-label="As featured">
+    <li>Featured in the <b>L.A. Times</b></li>
+    <li>On air with <b>102.7 KIIS FM</b></li>
+  </ul>
+</section>
+
+<!-- TRUCK -->
+<section class="truck" id="truck" aria-labelledby="truck-title">
+  <div class="truck-card">
+    <p class="kicker">Come by</p>
+    <h2 id="truck-title">2600 S Vermont Ave</h2>
+    <p class="truck-city">Los Angeles, CA</p>
+    <dl class="truck-facts">
+      <div><dt>Hours</dt><dd>Posted daily on <a href="https://www.instagram.com/straightupfastfood/" target="_blank" rel="noopener">Instagram</a></dd></div>
+      <div><dt>Pickup</dt><dd>Order ahead, grab it at the window</dd></div>
+      <div><dt>Delivery</dt><dd><a href="https://www.doordash.com/store/straight-up-fast-food-los-angeles-31537903/" target="_blank" rel="noopener">DoorDash</a>, local</dd></div>
+    </dl>
+    <div class="hero-cta">
+      <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=2600+S+Vermont+Ave+Los+Angeles+CA" target="_blank" rel="noopener">Directions</a>
+      <a class="btn btn-line" href="https://www.instagram.com/straightupfastfood/" target="_blank" rel="noopener">@straightupfastfood</a>
+    </div>
+  </div>
+  <div class="cater">
+    <h3>Feeding a crew?</h3>
+    <p>Straight Up caters community days and corporate events. Bring the truck, or a few dozen cups, to your block.</p>
+    <a class="btn btn-cream" href="https://straightupfastfood.com/pages/partner-with-us" target="_blank" rel="noopener">Ask about catering</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <img src="img/logo.webp" alt="Straight Up Fast Food logo" width="96" height="96">
+  <p>Unofficial website concept by Lumera Creative, made as a pitch. Not affiliated with or approved by Straight Up Fast Food. Menu and prices follow their printed menu (Oct 2024); food photos are theirs, from straightupfastfood.com.</p>
+</footer>
+
+<!-- ORDER DRAWER -->
+<div class="drawer" data-drawer hidden>
+  <div class="drawer-scrim" data-close-cart></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <header class="drawer-head">
+      <button class="back" type="button" data-back aria-label="Back" hidden>←</button>
+      <h2 id="drawer-title">Your order</h2>
+      <button class="x" type="button" data-close-cart aria-label="Close order">×</button>
+    </header>
+    <ol class="steps" aria-label="Checkout steps">
+      <li data-step-dot="cart">Order</li><li data-step-dot="pickup">Pickup</li><li data-step-dot="pay">Pay</li><li data-step-dot="done">Track</li>
+    </ol>
+    <div class="drawer-body" data-body></div>
+    <div class="drawer-foot" data-foot></div>
+  </aside>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
