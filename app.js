@@ -150,39 +150,77 @@
   }
   const tint = (c, pct) => `color-mix(in srgb, ${c} ${pct}%, var(--paper))`;
 
-  /* ---------- SMOOTHIE MENU (photo grid, grouped by kind) ---------- */
-  const KINDS = [
-    ['green', 'Green', 'Leafy greens up front: spinach, kale, celery, spirulina.'],
-    ['berry', 'Berry', 'Blackberry, blueberry, strawberry and açaí.'],
-    ['sweet', 'Sweet & soothing', 'Cacao, dates, nut butter, horchata spice and sunny fruit.']
-  ];
-  // Fills the sixth slot in the five-cup groups. Add-ons are from the printed menu.
-  const TIPS = {
-    green: ['Make it greener.', 'Ask for spirulina, sea moss or Blue Majik on any green cup. Add-ons are priced at the truck.'],
-    berry: ['Make it a meal.', 'Add plant-based protein, almond butter or granola to any berry cup. Add-ons are priced at the truck.']
-  };
-  $('[data-groups]').innerHTML = KINDS.map(([k, label, blurb]) => {
-    const list = SMOOTHIES.filter(s => s.g === k);
-    return `<div class="kind" id="k-${k}">
-      <div class="kind-head"><h3><i class="g-${k}"></i>${esc(label)}</h3><p>${esc(blurb)}</p></div>
-      <ul class="cards">${list.map(s => `
-        <li class="card" style="--cup:${s.c}">
-          <button class="card-open" type="button" data-open="${s.id}" aria-label="${esc(s.name)}: choose base and add-ons">
-            <span class="card-photo"><img src="img/m/${s.id}.webp" alt="" width="760" height="760" loading="lazy"></span>
-            <span class="card-body">
-              <span class="card-name">${esc(s.name)}</span>
-              ${strip(RECIPE[s.id])}
-              <span class="card-ing">${esc(s.ing)}</span>
-            </span>
-          </button>
-          <div class="card-foot">
-            <span class="card-price">$12</span>
-            <button class="card-add" type="button" data-quick="${s.id}" aria-label="Add ${esc(s.name)} as made">Add</button>
-          </div>
-        </li>`).join('')}
-        ${TIPS[k] ? `<li class="tip g-${k}"><p class="kicker">At the truck</p><p class="tip-big">${esc(TIPS[k][0])}</p><p>${esc(TIPS[k][1])}</p></li>` : ''}
-      </ul></div>`;
-  }).join('');
+  /* ---------- SMOOTHIE STAGE (big cup + shelf, AGIIT-style) ---------- */
+  const KINDS = [['green', 'Green'], ['berry', 'Berry'], ['sweet', 'Sweet & soothing']];
+  const sip = $('.sip');
+  const sipCup = $('[data-sip-cup]');
+  const shelf = $('[data-sip-shelf]');
+  // the big faint word: the street name without its suffix
+  const word = n => n.replace(/\s+(Ave|Blvd|Street)$/i, '').replace(/^St /, 'St. ');
+  shelf.innerHTML = KINDS.map(([k, label]) => `<div class="cup-group" id="sip-${k}" role="group" aria-label="${esc(label)}">
+      <p class="cup-label"><i class="g-${k}"></i>${esc(label)}</p>
+      <div class="cup-row">${SMOOTHIES.filter(s => s.g === k).map(s => `<button type="button" class="cup" data-sip="${s.id}" aria-pressed="false" style="--cup:${s.c}"><img src="img/cup/${s.id}-s.webp" width="160" height="200" alt="" loading="lazy" decoding="async"><span>${esc(s.name)}</span><b>$12</b></button>`).join('')}</div>
+    </div>`).join('');
+  const shelfCups = $$('.cup', shelf);
+  let sipId = null;
+  function paintSip(s) {
+    sip.style.setProperty('--dc', tint(s.c, 30));
+    sip.style.setProperty('--cup', s.c);
+    sipCup.src = `img/cup/${s.id}.webp`; sipCup.alt = `${s.name} smoothie`;
+    $('[data-sip-served]').src = `img/m/${s.id}.webp`;
+    $('[data-sip-word]').textContent = word(s.name);
+    $('[data-sip-name]').textContent = s.name;
+    $('[data-sip-meta]').textContent = `${GROUP[s.g]} · $12`;
+    $('[data-sip-ing]').innerHTML = tokens(RECIPE[s.id]);
+  }
+  function showSip(id, quiet) {
+    if (id === sipId) return;
+    const s = SMOOTHIES.find(x => x.id === id);
+    const prev = shelfCups.findIndex(c => c.dataset.sip === sipId);
+    const next = shelfCups.findIndex(c => c.dataset.sip === id);
+    const dir = next >= prev ? 1 : -1;
+    sipId = id;
+    shelfCups.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.sip === id)));
+    const info = $$('.sip-info > *, .sip-served');
+    if (quiet || reduce) { paintSip(s); return; }
+    const out = sipCup.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-60 * dir}px) rotate(${-8 * dir}deg)`, opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+    info.forEach(el => el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 180, fill: 'forwards' }));
+    const pre = new Image(); pre.src = `img/cup/${id}.webp`;
+    Promise.all([out.finished, pre.decode().catch(() => {})]).then(() => {
+      paintSip(s);
+      sipCup.getAnimations().forEach(a => a.cancel());
+      sipCup.animate([{ transform: `translate(${60 * dir}px, 30px) rotate(${8 * dir}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: BOUNCE });
+      $('[data-sip-word]').animate([{ transform: `translate(calc(-50% + ${6 * dir}%), -50%)`, opacity: 0 }, { transform: 'translate(-50%, -50%)', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      info.forEach((el, i) => { el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 60 + i * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); });
+      $$('[data-sip-ing] .tok').forEach((t, i) => t.animate([{ opacity: 0, transform: 'translateY(-18px) scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 140 + i * 45, easing: BOUNCE, fill: 'backwards' }));
+    });
+  }
+  shelfCups.forEach(c => {
+    c.addEventListener('click', () => showSip(c.dataset.sip));
+    const warm = () => { const i = new Image(); i.src = `img/cup/${c.dataset.sip}.webp`; };
+    c.addEventListener('pointerenter', warm, { once: true });
+  });
+  $('[data-sip-add]').addEventListener('click', e => {
+    const s = SMOOTHIES.find(x => x.id === sipId);
+    addItem({ name: `${s.name} smoothie`, price: 12 });
+    const b = e.currentTarget; b.textContent = 'Added ✓';
+    setTimeout(() => { b.textContent = 'Add to order'; }, 1400);
+  });
+  $('[data-sip-own]').addEventListener('click', () => openSheet(sipId));
+  // kind chips scroll the shelf and follow it
+  const jumps = $$('[data-sip-jump]');
+  const groupX = g => $('#sip-' + g).offsetLeft - shelf.firstElementChild.offsetLeft;
+  jumps.forEach(j => j.addEventListener('click', e => {
+    e.preventDefault();
+    shelf.scrollTo({ left: groupX(j.dataset.sipJump), behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  shelf.addEventListener('scroll', () => {
+    const x = shelf.scrollLeft + 40; let on = jumps[0];
+    jumps.forEach(j => { if (groupX(j.dataset.sipJump) <= x) on = j; });
+    if (shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 4) on = jumps[jumps.length - 1];
+    jumps.forEach(j => j === on ? j.setAttribute('aria-current', 'true') : j.removeAttribute('aria-current'));
+  }, { passive: true });
+  showSip('western-ave', true);
 
   /* ---------- CUSTOMIZE SHEET ---------- */
   const sheet = $('[data-sheet]');
@@ -665,7 +703,7 @@
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.sec-head, .kind, .bottle, .mission, .truck-card, .cater').forEach(el => { el.classList.add('rv'); io.observe(el); });
+  $$('.sec-head, .sip-head, .bottle, .mission, .truck-card, .cater').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
   selectStreet('vermont-ave', { quiet: true });
   setCup('western-ave');

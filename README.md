@@ -4,7 +4,7 @@ An unofficial website concept for Straight Up Fast Food, an organic smoothie, bo
 
 ## What's in it
 
-- **Smoothies**: a photo menu grouped Green / Berry / Sweet & soothing, with a sticky jump bar. Each card has a quick "Add" (as made); tapping the card opens a customize sheet: the cup bounces in, you pick base milk and add-ons on a live cup ticket, and adding opens a "Goes with" pairing step (a bowl, a juice or coconut water), like AGIIT's drink pairing.
+- **Smoothies**: an AGIIT-style stage. One big transparent cup cutout swings in with the street name huge and faint behind it, and the background tints to the drink's color. An "As served" photo card sits on one side; on the other: the name sign, ingredient cutouts, "Add to order" and "Make it your own", which opens the customize sheet (base, add-ons, pairing). Below is a scrolling shelf of small cups grouped Green / Berry / Sweet, with jump chips. Cup cutouts are Higgsfield background removals of the retouched photos (img/cup).
 - **Bowls**: a pick-one stage for the four $14 bowls; the section takes the bowl's color.
 - **Juice shelf**: the seven $10 cold-pressed juices as bottles, plus coconut water ($8) and the 3-Day Cleanse ($144).
 - **Online ordering (demo)**: cart with quantities → pickup time (ASAP or 15-minute slots) at the walk-up window, name, optional phone, "text me", note → pay at the window or online, tip → order number and a live status tracker (Received → Blending → Ready). The cart and the last order persist in localStorage. DoorDash (real link) is offered for delivery.

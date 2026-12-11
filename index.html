@@ -63,18 +63,37 @@
 </section>
 
 <!-- SMOOTHIES -->
-<section class="menu-sec" id="smoothies" aria-labelledby="smoothies-title">
-  <div class="sec-head">
-    <p class="kicker">Organic smoothies · $12 each</p>
-    <h2 id="smoothies-title">Smoothies</h2>
-    <p class="sec-sub">Sixteen blends, each named for a South L.A. street. Tap one to pick your base milk and add-ons.</p>
+<section class="sip" id="smoothies" aria-labelledby="smoothies-title">
+  <div class="sip-head">
+    <div>
+      <p class="kicker">Organic smoothies · $12 each</p>
+      <h2 id="smoothies-title">Pick a street.</h2>
+    </div>
+    <p>Sixteen blends, each named for a South L.A. street. Tap a cup on the shelf.</p>
   </div>
-  <nav class="kinds" aria-label="Smoothie kinds">
-    <a href="#k-green"><i class="g-green"></i>Green <small>5</small></a>
-    <a href="#k-berry"><i class="g-berry"></i>Berry <small>5</small></a>
-    <a href="#k-sweet"><i class="g-sweet"></i>Sweet &amp; soothing <small>6</small></a>
+  <div class="sip-stage">
+    <p class="sip-word" data-sip-word aria-hidden="true">Western</p>
+    <figure class="sip-served">
+      <img data-sip-served src="img/m/western-ave.webp" width="760" height="760" alt="" loading="lazy" decoding="async">
+      <figcaption>As served · @straightupfastfood</figcaption>
+    </figure>
+    <img class="sip-cup" data-sip-cup src="img/cup/western-ave.webp" width="768" height="960" alt="Western Ave smoothie">
+    <div class="sip-info" aria-live="polite">
+      <div class="sip-title"><h3 class="sign" data-sip-name>Western Ave</h3><p class="sip-meta" data-sip-meta>Green smoothie · $12</p></div>
+      <ul class="toks" data-sip-ing></ul>
+      <div class="sip-btns">
+        <button type="button" class="btn btn-ink" data-sip-add>Add to order</button>
+        <button type="button" class="sip-own" data-sip-own>Make it your own</button>
+      </div>
+    </div>
+  </div>
+  <nav class="sip-jump" aria-label="Smoothie kinds">
+    <a href="#sip-green" data-sip-jump="green" aria-current="true"><i class="g-green"></i>Green</a>
+    <a href="#sip-berry" data-sip-jump="berry"><i class="g-berry"></i>Berry</a>
+    <a href="#sip-sweet" data-sip-jump="sweet"><i class="g-sweet"></i>Sweet &amp; soothing</a>
   </nav>
-  <div class="kind-groups" data-groups></div>
+  <div class="sip-shelf" data-sip-shelf></div>
+  <p class="fine sip-fine">Every smoothie is $12. Add-ons are priced at the truck. Cup photos are retouched from Straight Up's own product shots; Hoover, Slauson and Normandie are concept images.</p>
 </section>
 
 <!-- BOWLS -->
