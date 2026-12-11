@@ -289,7 +289,7 @@
     cart: saved.cart || [],
     step: 'cart',
     when: 'asap', name: saved.name || '', phone: saved.phone || '', note: '', text: true,
-    pay: 'window', tip: 0, how: 'window', carColor: '', carType: '',
+    pay: 'window', tip: 0,
     last: saved.last || null
   };
   const persist = () => {
@@ -391,14 +391,6 @@
       <a class="btn btn-line btn-wide" href="https://www.doordash.com/store/straight-up-fast-food-los-angeles-31537903/" target="_blank" rel="noopener">Want it delivered? DoorDash</a>`;
   }
 
-  const CAR_COLORS = [['Black', '#151515'], ['White', '#f7f7f2'], ['Silver', '#c4c7cc'], ['Gray', '#6d7178'], ['Red', '#b3242b'], ['Blue', '#244e9c'], ['Green', '#2f6b3a'], ['Gold', '#c9a24a']];
-  const CAR_TYPES = ['Sedan', 'SUV', 'Truck', 'Hatchback', 'Van', 'Coupe'];
-  const carText = () => `${state.carColor.toLowerCase()} ${state.carType === 'SUV' ? 'SUV' : state.carType.toLowerCase()}`;
-  function carSays() {
-    if (state.carColor && state.carType) return `We'll look for a ${carText()}.`;
-    if (state.carColor || state.carType) return 'Now pick the other one.';
-    return 'Tap a color and a type.';
-  }
   function rPickup() {
     const sl = slots();
     if (state.when !== 'asap' && !sl.includes(state.when)) state.when = 'asap';
@@ -409,20 +401,7 @@
           ${sl.map(t => `<button type="button" data-v="${t}" aria-pressed="${state.when === t}">${t}</button>`).join('')}
         </div>
       </fieldset>
-      <p class="demo-note">The truck posts its hours on Instagram; these times are an example.</p>
-      <fieldset class="opt"><legend>How</legend>
-        <div class="how" data-how>
-          <button type="button" data-v="window" aria-pressed="${state.how === 'window'}"><b>Walk up to the window</b><small>2600 S Vermont Ave</small></button>
-          <button type="button" data-v="car" aria-pressed="${state.how === 'car'}"><b>Bring it to my car</b><small>Pull up on Vermont; we walk it out</small></button>
-        </div>
-      </fieldset>
-      <div class="carpick" data-car ${state.how === 'car' ? '' : 'hidden'}>
-        <p class="carpick-l">Car color</p>
-        <div class="swatches" data-carcolor>${CAR_COLORS.map(([n, c]) => `<button type="button" data-v="${n}" aria-pressed="${state.carColor === n}" aria-label="${n}" title="${n}" style="--sw:${c}"></button>`).join('')}</div>
-        <p class="carpick-l">Type</p>
-        <div class="chips" data-cartype>${CAR_TYPES.map(t => `<button type="button" data-v="${t}" aria-pressed="${state.carType === t}">${t}</button>`).join('')}</div>
-        <p class="carsays" data-carsays>${carSays()}</p>
-      </div>
+      <p class="demo-note">Pick up at the walk-up window, 2600 S Vermont Ave. The truck posts its hours on Instagram; these times are an example.</p>
       <label class="field"><span>Name for the order</span>
         <input type="text" data-f="name" autocomplete="given-name" value="${esc(state.name)}" placeholder="So we can call it out" required></label>
       <label class="field"><span>Phone <small>optional</small></span>
@@ -452,7 +431,6 @@
         <div><span>${count()} item${count() === 1 ? '' : 's'}</span><span>${money(st)}</span></div>
         <div><span>Tip</span><span>${money(tipAmt())}</span></div>
         <div><span>Pickup</span><span>${state.when === 'asap' ? 'ASAP' : state.when} · ${esc(state.name)}</span></div>
-        <div><span>Where</span><span>${state.how === 'car' ? 'To your ' + esc(carText()) : 'Walk-up window'}</span></div>
         <div class="sum-total"><span>Total</span><span>${money(st + tipAmt())}</span></div>
       </div>`;
     foot.innerHTML = `<p class="demo-note">Demo: placing the order sends nothing to the truck.</p>
@@ -463,18 +441,18 @@
   function rDone() {
     const o = state.last;
     if (!o) { go('cart'); return; }
-    const stages = ['Received', 'Blending', o.car ? 'On its way to your car' : 'Ready at the window'];
+    const stages = ['Received', 'Blending', 'Ready at the window'];
     const elapsed = (Date.now() - o.at) / 1000;
     const stage = Math.min(2, Math.floor(elapsed / 8)); // demo pace: a stage every 8 s
     body.innerHTML = `
       <div class="receipt stub">
         <p class="kicker">Order number</p>
         <p class="order-no">${esc(o.no)}</p>
-        <p>${esc(o.name)}, ${o.when === 'asap' ? 'your order is coming up in about 10–15 minutes' : `see you at ${esc(o.when)}`}. ${o.car ? `We'll walk it out to your ${esc(o.car)} on Vermont.` : 'Walk-up window, 2600 S Vermont Ave.'}</p>
+        <p>${esc(o.name)}, ${o.when === 'asap' ? 'your order is coming up in about 10–15 minutes' : `see you at ${esc(o.when)}`}. Walk-up window, 2600 S Vermont Ave.</p>
         <ol class="track">${stages.map((t, i) => `<li class="${i < stage ? 'past' : i === stage ? 'on' : ''}"><span></span>${t}</li>`).join('')}</ol>
-        <p class="demo-note">${stage < 2 ? 'Demo tracker: it moves on its own every few seconds.' : o.text && o.phone ? `In the live version, a text goes to ${esc(o.phone)} now.` : (o.car ? 'Ready: someone is walking it out to your car.' : 'Head to the window and give your name.')}</p>
+        <p class="demo-note">${stage < 2 ? 'Demo tracker: it moves on its own every few seconds.' : o.text && o.phone ? `In the live version, a text goes to ${esc(o.phone)} now.` : 'Head to the window and give your name.'}</p>
         <ul class="lines lines-sm">${o.items.map(i => `<li class="line"><div class="line-main"><b>${i.qty} × ${esc(i.name)}</b>${i.detail ? `<small>${esc(i.detail)}</small>` : ''}</div><span class="line-price">${money(i.qty * i.price)}</span></li>`).join('')}</ul>
-        <div class="summary"><div class="sum-total"><span>${o.pay === 'window' ? (o.car ? 'Due at pickup' : 'Due at the window') : 'Paid online (demo)'}</span><span>${money(o.total)}</span></div></div>
+        <div class="summary"><div class="sum-total"><span>${o.pay === 'window' ? 'Due at the window' : 'Paid online (demo)'}</span><span>${money(o.total)}</span></div></div>
       </div>`;
     foot.innerHTML = `<button class="btn btn-line btn-wide" type="button" data-new>Start a new order</button>`;
     clearTimeout(trackT);
@@ -494,16 +472,7 @@
       const b = e.target.closest(`${sel} button`); if (!b) return false;
       state[key] = cast(b.dataset.v); render(); return true;
     };
-    if (pick('[data-when]', 'when') || pick('[data-pay]', 'pay') || pick('[data-tip]', 'tip', Number) || pick('[data-how]', 'how')) return;
-    const cb = e.target.closest('[data-carcolor] button, [data-cartype] button');
-    if (cb) {
-      const key = cb.parentElement.matches('[data-carcolor]') ? 'carColor' : 'carType';
-      state[key] = cb.dataset.v;
-      $$('button', cb.parentElement).forEach(x => x.setAttribute('aria-pressed', x === cb));
-      $('[data-carsays]').textContent = carSays();
-      if (state.carColor && state.carType) { $('[data-car]').removeAttribute('aria-invalid'); const er = $('[data-err]'); if (er) er.hidden = true; }
-      return;
-    }
+    if (pick('[data-when]', 'when') || pick('[data-pay]', 'pay') || pick('[data-tip]', 'tip', Number)) return;
 
     const nx = e.target.closest('[data-next]');
     if (nx) {
@@ -512,11 +481,6 @@
         if (!state.name.trim()) {
           er.textContent = 'Add a name so the truck can call your order.'; er.hidden = false;
           $('[data-f=name]').focus(); return;
-        }
-        if (state.how === 'car' && !(state.carColor && state.carType)) {
-          er.textContent = "Pick your car's color and type so we can find you."; er.hidden = false;
-          $('[data-car]').setAttribute('aria-invalid', 'true');
-          $('[data-car]').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); return;
         }
       }
       go(nx.dataset.next); return;
@@ -527,8 +491,7 @@
         no: 'SU-' + String(Math.floor(1000 + Math.random() * 9000)),
         at: Date.now(), items: state.cart.map(i => ({ ...i })),
         name: state.name.trim(), phone: state.phone.trim(), text: state.text,
-        when: state.when, pay: state.pay, total: subtotal() + tipAmt(),
-        car: state.how === 'car' ? carText() : ''
+        when: state.when, pay: state.pay, total: subtotal() + tipAmt()
       };
       state.cart = []; state.tip = 0; state.note = '';
       persist(); syncCount(); go('done');
