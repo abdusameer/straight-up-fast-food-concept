@@ -314,6 +314,12 @@
     $('[data-sc-group]', sc).textContent = GROUP[s.g];
     $('[data-sc-ing]', sc).innerHTML = tokens(RECIPE[s.id]);
     $('[data-sc-order]', sc).textContent = `Order ${s.name}`;
+    // on phones the map scrolls sideways: bring a north–south street into view
+    const wrap = map.closest('.map-wrap');
+    if (wrap && wrap.scrollWidth > wrap.clientWidth + 4 && s.axis === 'v') {
+      const x = s.at / 1000 * map.getBoundingClientRect().width;
+      wrap.scrollTo({ left: Math.max(0, x - wrap.clientWidth / 2), behavior: quiet || reduce ? 'auto' : 'smooth' });
+    }
     if (!quiet) bounceIn(img, 1);
   }
   streets.addEventListener('click', e => {
@@ -706,6 +712,7 @@
   $$('.sec-head, .sip-head, .bottle, .mission, .truck-card, .cater').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
   selectStreet('vermont-ave', { quiet: true });
+  addEventListener('load', () => selectStreet(sc.dataset.id, { quiet: true }), { once: true });
   setCup('western-ave');
   syncCount();
   if (location.hash === '#order') openCart();

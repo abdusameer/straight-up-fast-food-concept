@@ -700,3 +700,83 @@ section { padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); }
   .sip-fine { order: 5; }
   .cup { width: 96px; } .cup img { width: 66px; height: 82px; }
 }
+
+/* ---------- v6: sizing pass (phone / tablet / desktop) ---------- */
+/* readable minimums + comfortable tap targets everywhere */
+.tok span { font-size: max(12px, 1em); }
+.sip-own { min-height: 44px; }
+.bottle-info .btn-line { min-height: 44px; }
+.map-swipe { display: none; }
+
+/* big desktops: keep things from floating too wide */
+@media (min-width: 1600px) {
+  .sip-cup { height: min(calc(100svh - 480px), 600px); }
+  .sip-served { width: 340px; }
+}
+
+/* tablet */
+@media (max-width: 1080px) {
+  .sip-info .tok { width: 64px; }
+  .bowl-show .bowl-photo { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 900px) {
+  section { padding: clamp(52px, 8vw, 80px) clamp(16px, 4vw, 40px); }
+  .hero { padding-top: 32px; padding-bottom: 40px; }
+  .hero-cup { max-width: 380px; }
+  .hero-facts { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .hero-facts li { flex-direction: column; gap: 4px; }
+  .hero-facts span { font-size: 13px; }
+  /* street card goes horizontal instead of a giant photo */
+  .street-card { display: grid; grid-template-columns: minmax(0, 38%) 1fr; align-items: stretch; }
+  .street-card img { height: 100%; aspect-ratio: auto; min-height: 220px; }
+  .street-card-body { padding: 18px; }
+  .street-card .sign { font-size: 24px; }
+  .street-card .toks { margin-bottom: 14px; }
+}
+
+/* phones */
+@media (max-width: 700px) {
+  .hero h1 { font-size: clamp(52px, 15vw, 72px); }
+  .lede { margin: 18px 0 22px; font-size: 17px; }
+  .hero-cup { max-width: 300px; }
+  .sign-hero { font-size: 20px; top: 6%; }
+  .hero-facts b { font-size: 28px; }
+  .hero-facts span { font-size: 12px; }
+
+  /* smoothie stage */
+  .sip-info .tok { width: 60px; }
+  .sip-btns .btn { min-height: 48px; }
+
+  /* bowls: four compact pickers in one row, shorter photo */
+  .bowl-picks { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .bowl-picks button { flex-direction: column; padding: 6px 4px 8px; gap: 6px; font-size: 11.5px; line-height: 1.1; text-align: center; min-height: 0; }
+  .bowl-picks button img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; }
+  .bowl-show .bowl-photo { aspect-ratio: 4 / 3; }
+  .bowl-info h3 { font-size: 40px; }
+  .bowl-info .toks { margin-bottom: 8px; }
+
+  /* juice: a bit shorter bottles so name + Add fit one screen */
+  .bottle-glass { width: 56%; }
+  .bottle .toks-sm .tok { width: 46px; font-size: 11px; }
+  .bottle .toks-sm .tok span { font-size: 11px; }
+  .bottle .toks-sm .tok .ico { width: 32px; height: 32px; }
+  .juice-extra { margin-top: 32px; }
+
+  /* street map: keep labels readable and let it scroll sideways */
+  .map-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .map { width: 760px; max-width: none; }
+  .map-swipe { display: block; position: sticky; left: 6px; width: max-content; margin: 8px 6px 0; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .map-note { position: sticky; left: 6px; max-width: calc(100vw - 60px); }
+  .street-card { grid-template-columns: 112px 1fr; }
+  .street-card img { min-height: 0; height: 100%; }
+  .street-card-body { padding: 14px; }
+  .street-card .sign { font-size: 20px; }
+  .street-card .tok { width: 54px; }
+  .street-card .tok .ico { width: 40px; height: 40px; }
+  .street-card .btn { width: 100%; }
+}
+@media (max-width: 340px) {
+  .street-card { grid-template-columns: 1fr; }
+  .street-card img { aspect-ratio: 16 / 9; height: auto; }
+  .hero-facts span { font-size: 11.5px; }
+}
