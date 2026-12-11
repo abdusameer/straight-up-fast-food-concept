@@ -8,6 +8,7 @@ An unofficial website concept for Straight Up Fast Food, an organic smoothie, bo
 - **Bowls**: a pick-one stage for the four $14 bowls; the section takes the bowl's color.
 - **Juice shelf**: the seven $10 cold-pressed juices as bottles, plus coconut water ($8) and the 3-Day Cleanse ($144).
 - **Online ordering (demo)**: cart with quantities → pickup time (ASAP or 15-minute slots) at the walk-up window, name, optional phone, "text me", note → pay at the window or online, tip → order number and a live status tracker (Received → Blending → Ready). The cart and the last order persist in localStorage. DoorDash (real link) is offered for delivery.
+- **Ingredient cutouts**: 37 transparent ingredient photos (Higgsfield, GPT Image 2.6) in img/i/. Cards show a small strip of them; the customize sheet shows "What's in it" as labeled cutouts, base milks and add-ons as photo tiles, and chosen add-ons drop onto the cup photo. Bowls, the street card and juice bottles use the same tokens.
 - **The streets**: its own section further down. All 16 smoothies are named for South L.A. streets, so a schematic map shows them; tapping a street shows its cup and an "Order" button that opens the same customize sheet.
 - **Mission, the truck, catering** (links to their real partner page).
 

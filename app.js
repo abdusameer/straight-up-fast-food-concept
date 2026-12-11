@@ -8,6 +8,47 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- MENU ---------- */
+  // Ingredient cutouts (img/i/*.webp). Labels as they read on the printed menu.
+  const ICON = {
+    spinach: 'Spinach', kale: 'Kale', celery: 'Celery', cucumber: 'Cucumber', apple: 'Apple', greenapple: 'Green apple',
+    banana: 'Banana', pineapple: 'Pineapple', mango: 'Mango', orange: 'Orange', strawberry: 'Strawberry', blueberry: 'Blueberry',
+    blackberry: 'Blackberry', acai: 'Açaí', cacao: 'Cacao', dates: 'Dates', almondbutter: 'Almond butter', almond: 'Almond milk',
+    oat: 'Oat', coconut: 'Coconut', rice: 'Rice milk', granola: 'Granola', coldbrew: 'Cold brew', vanilla: 'Vanilla',
+    cinnamon: 'Cinnamon', spirulina: 'Spirulina', protein: 'Plant protein', bluemajik: 'Blue Majik', dragonfruit: 'Dragonfruit',
+    seamoss: 'Sea moss', goji: 'Goji berries', ginger: 'Ginger', lemon: 'Lemon', lime: 'Lime', carrot: 'Carrot', mint: 'Mint', beet: 'Beet'
+  };
+  const icon = (id, cls = 'ico') => `<img class="${cls}" src="img/i/${id}.webp" alt="" width="96" height="96" loading="lazy" decoding="async">`;
+  const RECIPE = {
+    'crenshaw-blvd': ['cacao', 'granola', 'banana', 'dates', 'almondbutter', 'almond', 'coldbrew'],
+    'arlington-ave': ['spinach', 'kale', 'apple', 'banana', 'celery', 'pineapple'],
+    'st-andrews': ['spinach', 'kale', 'cacao', 'almondbutter', 'spirulina', 'dates', 'protein'],
+    'western-ave': ['spinach', 'spirulina', 'apple', 'banana', 'almond'],
+    'denker-blvd': ['blackberry', 'strawberry', 'blueberry', 'banana', 'almond'],
+    'normandie-ave': ['spinach', 'celery', 'apple', 'banana', 'almond'],
+    'vermont-ave': ['kale', 'apple', 'pineapple', 'granola', 'banana'],
+    'hoover-street': ['blueberry', 'granola', 'kale', 'banana', 'almondbutter', 'protein', 'almond'],
+    'figueroa-street': ['apple', 'acai', 'banana', 'blueberry', 'strawberry'],
+    'main-street': ['strawberry', 'mango', 'banana', 'protein', 'almond'],
+    'broadway': ['orange', 'banana', 'pineapple', 'mango'],
+    'pico-blvd': ['cacao', 'granola', 'banana', 'vanilla', 'cinnamon', 'dates', 'rice'],
+    'washington-blvd': ['acai', 'blueberry', 'strawberry', 'banana', 'almond'],
+    'adams-blvd': ['strawberry', 'banana', 'apple', 'granola', 'almond'],
+    'jefferson-blvd': ['blackberry', 'acai', 'apple', 'strawberry', 'banana'],
+    'slauson-ave': ['blueberry', 'granola', 'spinach', 'banana', 'almondbutter', 'bluemajik', 'almond'],
+    'acai-bowl': ['banana', 'acai', 'strawberry', 'blueberry'],
+    'dragonfruit-bowl': ['banana', 'dragonfruit', 'strawberry', 'blueberry'],
+    'crenshaw-bowl': ['banana', 'acai', 'cacao', 'dates', 'granola', 'coldbrew', 'almond'],
+    'pico-bowl': ['banana', 'acai', 'cinnamon', 'vanilla', 'granola', 'dates', 'cacao', 'rice']
+  };
+  const BOWL_TOP = ['granola', 'strawberry', 'blueberry', 'banana', 'coconut'];
+  const ADDONS = [['seamoss', 'Sea moss'], ['goji', 'Goji berries'], ['protein', 'Plant protein'], ['almondbutter', 'Almond butter'],
+    ['granola', 'Granola'], ['spirulina', 'Spirulina'], ['bluemajik', 'Blue Majik'], ['dates', 'Dates']];
+  const BASE_ICON = { Almond: 'almond', Oat: 'oat', Coconut: 'coconut', Rice: 'rice' };
+  // a row of labeled ingredient tokens
+  const tokens = ids => ids.map(id => `<li class="tok">${icon(id)}<span>${esc(ICON[id])}</span></li>`).join('');
+  // a compact overlapping strip for cards
+  const strip = (ids, max = 5) => `<span class="strip" aria-hidden="true">${ids.slice(0, max).map(id => icon(id, 'strip-i')).join('')}${ids.length > max ? `<span class="strip-more">+${ids.length - max}</span>` : ''}</span>`;
+
   // axis: v = runs north–south (x position), h = runs east–west (y position)
   const SMOOTHIES = [
     { id: 'crenshaw-blvd', name: 'Crenshaw Blvd', g: 'sweet', axis: 'v', at: 205, c: '#a6724b', ing: 'Cacao powder, granola, banana, dates, almond butter, almond milk, cold brew' },
@@ -37,13 +78,13 @@
   ];
 
   const JUICES = [
-    { n: 1, ing: 'Pineapple, apple, ginger, lime', c: '#f1c33f' },
-    { n: 2, ing: 'Strawberry, apple, lemon, lime', c: '#e2475c' },
-    { n: 3, ing: 'Carrot, apple, ginger, lemon', c: '#ef7d1f' },
-    { n: 4, ing: 'Green apple, lemon, ginger', c: '#b9d23a' },
-    { n: 5, ing: 'Cucumber, pineapple, green apple, mint', c: '#93cf74' },
-    { n: 6, ing: 'Spinach, kale, celery, cucumber, apple', c: '#2f7d33' },
-    { n: 7, ing: 'Carrot, apple, beet, lemon', c: '#a3243a' }
+    { n: 1, ing: 'Pineapple, apple, ginger, lime', c: '#f1c33f', r: ['pineapple', 'apple', 'ginger', 'lime'] },
+    { n: 2, ing: 'Strawberry, apple, lemon, lime', c: '#e2475c', r: ['strawberry', 'apple', 'lemon', 'lime'] },
+    { n: 3, ing: 'Carrot, apple, ginger, lemon', c: '#ef7d1f', r: ['carrot', 'apple', 'ginger', 'lemon'] },
+    { n: 4, ing: 'Green apple, lemon, ginger', c: '#b9d23a', r: ['greenapple', 'lemon', 'ginger'] },
+    { n: 5, ing: 'Cucumber, pineapple, green apple, mint', c: '#93cf74', r: ['cucumber', 'pineapple', 'greenapple', 'mint'] },
+    { n: 6, ing: 'Spinach, kale, celery, cucumber, apple', c: '#2f7d33', r: ['spinach', 'kale', 'celery', 'cucumber', 'apple'] },
+    { n: 7, ing: 'Carrot, apple, beet, lemon', c: '#a3243a', r: ['carrot', 'apple', 'beet', 'lemon'] }
   ];
 
   const BASES = ['As made', 'Almond', 'Oat', 'Coconut', 'Rice'];
@@ -130,6 +171,7 @@
             <span class="card-photo"><img src="img/m/${s.id}.webp" alt="" width="760" height="760" loading="lazy"></span>
             <span class="card-body">
               <span class="card-name">${esc(s.name)}</span>
+              ${strip(RECIPE[s.id])}
               <span class="card-ing">${esc(s.ing)}</span>
             </span>
           </button>
@@ -152,7 +194,19 @@
   const addons = new Set();
 
   const baseBox = $('[data-base]');
-  baseBox.innerHTML = BASES.map(b => `<button type="button" aria-pressed="${b === base}">${b}</button>`).join('');
+  baseBox.innerHTML = BASES.map(b => `<button type="button" data-v="${b}" aria-pressed="${b === base}">${BASE_ICON[b] ? icon(BASE_ICON[b]) : '<span class="ico ico-cup"></span>'}<span>${b}</span></button>`).join('');
+  $('[data-addons]').innerHTML = ADDONS.map(([id, label]) => `<button type="button" data-v="${label}" data-i="${id}" aria-pressed="false">${icon(id)}<span>${esc(label)}</span></button>`).join('');
+  const onTop = $('[data-ontop]');
+  function renderOnTop() {
+    const have = new Set($$('img', onTop).map(i => i.dataset.i));
+    ADDONS.forEach(([id, label]) => {
+      const on = addons.has(label);
+      if (on && !have.has(id)) {
+        const im = document.createElement('img'); im.src = `img/i/${id}.webp`; im.alt = ''; im.dataset.i = id; onTop.appendChild(im);
+        if (!reduce) im.animate([{ transform: 'translateY(-36px) scale(.6) rotate(-12deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: BOUNCE });
+      } else if (!on && have.has(id)) $(`img[data-i="${id}"]`, onTop).remove();
+    });
+  }
 
   function renderCupline() {
     const bits = [base === 'As made' ? 'as made' : `${base.toLowerCase()} milk`, ...[...addons].map(a => '+ ' + a.toLowerCase())];
@@ -165,13 +219,15 @@
     current = s;
     hidePair();
     base = 'As made'; addons.clear();
-    $$('button', baseBox).forEach(x => x.setAttribute('aria-pressed', x.textContent === base));
+    $$('button', baseBox).forEach(x => x.setAttribute('aria-pressed', x.dataset.v === base));
     $$('[data-addons] button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     stop.dataset.g = s.g;
     stop.style.setProperty('--cup', s.c);
     $('[data-s=name]', stop).textContent = s.name;
     $('[data-s=group]', stop).textContent = GROUP[s.g];
-    $('[data-s=ing]', stop).textContent = s.ing;
+    $('[data-s=ing]', stop).innerHTML = tokens(RECIPE[s.id]);
+    $('.ico-cup', baseBox).style.background = s.c;
+    onTop.innerHTML = '';
     stopImg.src = `img/m/${s.id}.webp`; stopImg.alt = `${s.name} smoothie in a Straight Up cup`;
     renderCupline();
   }
@@ -218,7 +274,7 @@
     const img = $('[data-sc-img]', sc); img.src = `img/m/${s.id}.webp`; img.alt = `${s.name} smoothie`;
     $('[data-sc-name]', sc).textContent = s.name;
     $('[data-sc-group]', sc).textContent = GROUP[s.g];
-    $('[data-sc-ing]', sc).textContent = s.ing;
+    $('[data-sc-ing]', sc).innerHTML = tokens(RECIPE[s.id]);
     $('[data-sc-order]', sc).textContent = `Order ${s.name}`;
     if (!quiet) bounceIn(img, 1);
   }
@@ -234,7 +290,7 @@
 
   baseBox.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    base = b.textContent;
+    base = b.dataset.v;
     $$('button', baseBox).forEach(x => x.setAttribute('aria-pressed', x === b));
     renderCupline();
   });
@@ -242,8 +298,8 @@
     const b = e.target.closest('button'); if (!b) return;
     const on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', on);
-    on ? addons.add(b.textContent) : addons.delete(b.textContent);
-    renderCupline();
+    on ? addons.add(b.dataset.v) : addons.delete(b.dataset.v);
+    renderCupline(); renderOnTop();
   });
 
   /* ---------- PAIRING (after Add, like AGIIT's drink pairing) ---------- */
@@ -291,7 +347,7 @@
     addItem({ name: `${current.name} smoothie`, price: 12, detail, addons: addons.size }, { quiet: true });
     addons.clear();
     $$('[data-addons] button').forEach(b => b.setAttribute('aria-pressed', 'false'));
-    renderCupline();
+    renderCupline(); onTop.innerHTML = '';
     showPair();
   });
 
@@ -311,7 +367,7 @@
     bowlsSec.style.setProperty('--cup', b.c);
     const img = $('[data-bowl-img]'); img.src = `img/m/${b.id}.webp`; img.alt = b.name;
     $('[data-bowl-name]').textContent = b.name;
-    $('[data-bowl-ing]').textContent = b.ing;
+    $('[data-bowl-ing]').innerHTML = tokens(RECIPE[b.id]);
     if (!quiet && changed) bounceIn(img, dir);
   }
   $('[data-bowl-picks]').addEventListener('click', e => { const b = e.target.closest('[data-bowl]'); if (b) pickBowl(b.dataset.bowl); });
@@ -331,7 +387,7 @@
         <span class="cap"></span><span class="liquid"></span><span class="tag">No.${j.n}</span>
       </button>
       <div class="bottle-info">
-        <p>${esc(j.ing)}</p>
+        <ul class="toks toks-sm" aria-label="${esc(j.ing)}">${tokens(j.r)}</ul>
         <button class="btn btn-line btn-sm" type="button" data-add='${esc(JSON.stringify({ name: `Pressed juice No. ${j.n}`, detail: j.ing, price: 10 }))}'>Add $10</button>
       </div>
     </div>`).join('');
