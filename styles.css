@@ -507,3 +507,106 @@ section { padding: clamp(64px, 9vw, 120px) clamp(16px, 4vw, 48px); }
   .pair { position: relative; inset: auto; }
   .stop.pairing .stop-body { display: none; }
 }
+
+/* ---------- v3: photo menu, customize sheet, separate street map ---------- */
+.menu-sec { max-width: 1416px; margin: 0 auto; }
+.kinds {
+  position: sticky; top: 72px; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 10px 0; margin-bottom: 8px; background: var(--paper);
+}
+.kinds a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  background: #fff; border: 1.5px solid var(--line); text-decoration: none; font-weight: 800; font-size: 15px;
+}
+.kinds a:hover { border-color: var(--ink); }
+.kinds a small { font-weight: 600; color: var(--ink-2); }
+.kinds i, .kind-head i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+.kinds .g-green, .kind-head .g-green { color: var(--green); }
+.kinds .g-berry, .kind-head .g-berry { color: var(--berry); }
+.kinds .g-sweet, .kind-head .g-sweet { color: var(--sweet); }
+.kind { padding-top: 36px; scroll-margin-top: 130px; }
+.kind-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 16px; margin-bottom: 22px; }
+.kind-head h3 { display: flex; align-items: center; gap: 12px; font-size: clamp(30px, 3.4vw, 44px); font-weight: 900; font-stretch: 68%; text-transform: uppercase; line-height: 1; }
+.kind-head i { width: 16px; height: 16px; }
+.kind-head p { margin: 0; color: var(--ink-2); font-size: 15px; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tip { border-radius: var(--r); padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; }
+.tip.g-green { background: var(--green-ink); }
+.tip.g-berry { background: var(--berry); }
+.tip .kicker { color: rgba(255,255,255,.75); }
+.tip-big { margin: 0 0 10px; font-size: clamp(34px, 3.6vw, 52px); font-weight: 900; font-stretch: 66%; text-transform: uppercase; line-height: .92; }
+.tip p:last-child { margin: 0; font-size: 16px; color: rgba(255,255,255,.88); }
+.card {
+  display: flex; flex-direction: column; background: #fff; border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--line); transition: box-shadow .25s var(--ease), transform .25s var(--ease);
+}
+.card:hover { box-shadow: 0 14px 34px -18px rgba(22,21,15,.45); transform: translateY(-3px); }
+.card-open { display: flex; flex-direction: column; flex: 1; padding: 0; border: 0; background: none; text-align: left; }
+.card-photo { display: block; aspect-ratio: 1; background: #e6e5e1; overflow: hidden; position: relative; }
+.card-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--cup); }
+.card-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.card:hover .card-photo img { transform: scale(1.04); }
+.card-body { display: block; padding: 16px 16px 0; }
+.card-name { display: block; font-size: 30px; font-weight: 900; font-stretch: 68%; text-transform: uppercase; line-height: 1; }
+.card-ing {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  margin-top: 8px; font-size: 14.5px; line-height: 1.4; color: var(--ink-2);
+}
+.card-foot { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 16px; }
+.card-price { font-size: 24px; font-weight: 900; font-stretch: 70%; }
+.card-add {
+  min-height: 40px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--ink); background: #fff;
+  font-weight: 800; font-size: 14px; transition: background .15s, color .15s;
+}
+.card-add:hover, .card-add.done { background: var(--ink); color: var(--paper); }
+
+/* sheet */
+.sheet { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; padding: 24px; }
+.sheet[hidden] { display: none; }
+.sheet-scrim { position: absolute; inset: 0; background: rgba(22,21,15,.5); opacity: 0; transition: opacity .25s; }
+.sheet.open .sheet-scrim { opacity: 1; }
+.sheet .stop {
+  position: relative; top: auto; width: min(980px, 100%); max-height: calc(100vh - 48px); overflow: auto;
+  display: grid; grid-template-columns: 1fr 1fr; background: var(--paper); border-radius: 20px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.5);
+  opacity: 0; transform: translateY(18px) scale(.98); transition: opacity .25s, transform .3s var(--ease);
+}
+.sheet.open .stop { opacity: 1; transform: none; }
+.sheet .stop-photo { aspect-ratio: auto; min-height: 100%; background: color-mix(in srgb, var(--cup) 14%, #e6e5e1); }
+.sheet .stop-photo img { object-fit: cover; height: 100%; }
+.stop-x { position: absolute; top: 14px; right: 14px; z-index: 3; }
+.sheet .pair { grid-column: 2; grid-row: 1; position: relative; inset: auto; }
+.sheet .stop.pairing .stop-body { display: none; }
+
+/* street map section */
+.route { background: var(--paper-2); }
+.street-card { position: sticky; top: 92px; background: #fff; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+.street-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e6e5e1; }
+.street-card-body { padding: 20px 22px 22px; }
+.street-card .sign { font-size: 28px; background: var(--cup); box-shadow: inset 0 0 0 2px var(--cup), inset 0 0 0 4px #fff; }
+.street-card .stop-group { color: var(--ink-2); }
+.street-card-body > p:not(.stop-group) { margin: 0 0 18px; font-size: 17px; }
+
+
+@media (max-width: 900px) {
+  .street-card { position: relative; top: 0; }
+  .sheet { padding: 0; place-items: end stretch; }
+  .sheet .stop { grid-template-columns: 1fr; max-height: 92vh; border-radius: 20px 20px 0 0; width: 100%; transform: translateY(40px); }
+  .sheet .stop-photo { aspect-ratio: 16 / 10; min-height: 0; }
+  .sheet .pair { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 700px) {
+  .cards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card-body { padding: 12px 12px 0; }
+  .card-name { font-size: 20px; }
+  .card-ing { font-size: 13px; }
+  .card-foot { padding: 10px 12px 12px; }
+  .card-price { font-size: 20px; }
+  .card-add { min-height: 36px; padding: 0 14px; }
+  .tip { padding: 16px; }
+  .tip-big { font-size: 26px; }
+  .tip p:last-child { font-size: 13px; }
+  .kinds { top: 66px; margin: 0 -16px; padding: 10px 16px; overflow-x: auto; flex-wrap: nowrap; }
+  .kinds a { white-space: nowrap; }
+}

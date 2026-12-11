@@ -109,8 +109,41 @@
   }
   const tint = (c, pct) => `color-mix(in srgb, ${c} ${pct}%, var(--paper))`;
 
-  /* ---------- STOP PANEL ---------- */
-  const route = $('#route');
+  /* ---------- SMOOTHIE MENU (photo grid, grouped by kind) ---------- */
+  const KINDS = [
+    ['green', 'Green', 'Leafy greens up front: spinach, kale, celery, spirulina.'],
+    ['berry', 'Berry', 'Blackberry, blueberry, strawberry and açaí.'],
+    ['sweet', 'Sweet & soothing', 'Cacao, dates, nut butter, horchata spice and sunny fruit.']
+  ];
+  // Fills the sixth slot in the five-cup groups. Add-ons are from the printed menu.
+  const TIPS = {
+    green: ['Make it greener.', 'Ask for spirulina, sea moss or Blue Majik on any green cup. Add-ons are priced at the truck.'],
+    berry: ['Make it a meal.', 'Add plant-based protein, almond butter or granola to any berry cup. Add-ons are priced at the truck.']
+  };
+  $('[data-groups]').innerHTML = KINDS.map(([k, label, blurb]) => {
+    const list = SMOOTHIES.filter(s => s.g === k);
+    return `<div class="kind" id="k-${k}">
+      <div class="kind-head"><h3><i class="g-${k}"></i>${esc(label)}</h3><p>${esc(blurb)}</p></div>
+      <ul class="cards">${list.map(s => `
+        <li class="card" style="--cup:${s.c}">
+          <button class="card-open" type="button" data-open="${s.id}" aria-label="${esc(s.name)}: choose base and add-ons">
+            <span class="card-photo"><img src="img/m/${s.id}.webp" alt="" width="760" height="760" loading="lazy"></span>
+            <span class="card-body">
+              <span class="card-name">${esc(s.name)}</span>
+              <span class="card-ing">${esc(s.ing)}</span>
+            </span>
+          </button>
+          <div class="card-foot">
+            <span class="card-price">$12</span>
+            <button class="card-add" type="button" data-quick="${s.id}" aria-label="Add ${esc(s.name)} as made">Add</button>
+          </div>
+        </li>`).join('')}
+        ${TIPS[k] ? `<li class="tip g-${k}"><p class="kicker">At the truck</p><p class="tip-big">${esc(TIPS[k][0])}</p><p>${esc(TIPS[k][1])}</p></li>` : ''}
+      </ul></div>`;
+  }).join('');
+
+  /* ---------- CUSTOMIZE SHEET ---------- */
+  const sheet = $('[data-sheet]');
   const stop = $('.stop');
   const stopImg = $('.stop-photo img', stop);
   const cupline = $('[data-cupline]');
@@ -126,45 +159,78 @@
     cupline.innerHTML = `<span class="cup-dot" style="background:${current.c}"></span><b>${esc(current.name)}</b> <span>${bits.map(esc).join(' · ')}</span>`;
   }
 
-  function selectStreet(id, { scroll = false, quiet = false } = {}) {
+  function setCup(id) {
     const s = SMOOTHIES.find(x => x.id === id);
     if (!s) return;
-    const dir = SMOOTHIES.indexOf(s) >= SMOOTHIES.indexOf(current) ? 1 : -1;
-    const changed = s !== current;
     current = s;
     hidePair();
-    $$('.st', map).forEach(g => g.classList.toggle('on', g.dataset.id === id));
-    $$('[data-pick]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === id));
-    map.classList.add('has-on');
+    base = 'As made'; addons.clear();
+    $$('button', baseBox).forEach(x => x.setAttribute('aria-pressed', x.textContent === base));
+    $$('[data-addons] button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     stop.dataset.g = s.g;
-    route.style.setProperty('--stage', tint(s.c, 26));
     stop.style.setProperty('--cup', s.c);
     $('[data-s=name]', stop).textContent = s.name;
     $('[data-s=group]', stop).textContent = GROUP[s.g];
     $('[data-s=ing]', stop).textContent = s.ing;
     stopImg.src = `img/m/${s.id}.webp`; stopImg.alt = `${s.name} smoothie in a Straight Up cup`;
     renderCupline();
-    if (!quiet && changed) { bounceIn(stopImg, dir); bounceIn($('.sign-stop', stop), dir); }
-    if (scroll && matchMedia('(max-width: 900px)').matches) stop.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
+  let sheetFocus;
+  function openSheet(id) {
+    setCup(id);
+    sheetFocus = document.activeElement;
+    sheet.hidden = false;
+    document.documentElement.classList.add('locked');
+    requestAnimationFrame(() => sheet.classList.add('open'));
+    bounceIn(stopImg, 1);
+    $('.stop-x', stop).focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    if (drawer.hidden) document.documentElement.classList.remove('locked');
+    setTimeout(() => { sheet.hidden = true; }, 260);
+    if (sheetFocus) sheetFocus.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
+    const q = e.target.closest('[data-quick]');
+    if (q) {
+      const s = SMOOTHIES.find(x => x.id === q.dataset.quick);
+      addItem({ name: `${s.name} smoothie`, price: 12 });
+      q.textContent = 'Added ✓'; q.classList.add('done');
+      setTimeout(() => { q.textContent = 'Add'; q.classList.remove('done'); }, 1400);
+      return;
+    }
+    if (e.target.closest('[data-close-sheet]')) closeSheet();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden && drawer.hidden) closeSheet(); });
+
+  /* ---------- STREET MAP (its own story section) ---------- */
+  const sc = $('.street-card');
+  function selectStreet(id, { quiet = false } = {}) {
+    const s = SMOOTHIES.find(x => x.id === id);
+    if (!s) return;
+    $$('.st', map).forEach(g => g.classList.toggle('on', g.dataset.id === id));
+    map.classList.add('has-on');
+    sc.style.setProperty('--cup', s.c);
+    sc.dataset.id = id;
+    const img = $('[data-sc-img]', sc); img.src = `img/m/${s.id}.webp`; img.alt = `${s.name} smoothie`;
+    $('[data-sc-name]', sc).textContent = s.name;
+    $('[data-sc-group]', sc).textContent = GROUP[s.g];
+    $('[data-sc-ing]', sc).textContent = s.ing;
+    $('[data-sc-order]', sc).textContent = `Order ${s.name}`;
+    if (!quiet) bounceIn(img, 1);
+  }
   streets.addEventListener('click', e => {
-    const g = e.target.closest('.st'); if (g) selectStreet(g.dataset.id, { scroll: true });
+    const g = e.target.closest('.st'); if (g) selectStreet(g.dataset.id);
   });
   streets.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const g = e.target.closest('.st'); if (!g) return;
-    e.preventDefault(); selectStreet(g.dataset.id, { scroll: true });
+    e.preventDefault(); selectStreet(g.dataset.id);
   });
-
-  // grouped chip list
-  ['green', 'berry', 'sweet'].forEach(gr => {
-    $(`[data-list=${gr}]`).innerHTML = SMOOTHIES.filter(s => s.g === gr)
-      .map(s => `<button type="button" data-pick="${s.id}" aria-pressed="false"><i style="background:${s.c}"></i>${esc(s.name)}</button>`).join('');
-  });
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-pick]'); if (b) selectStreet(b.dataset.pick, { scroll: true });
-  });
+  $('[data-sc-order]').addEventListener('click', () => openSheet(sc.dataset.id));
 
   baseBox.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -217,7 +283,7 @@
       return;
     }
     if (e.target.closest('[data-pair-close]')) { hidePair(); $('[data-add-smoothie]').focus(); }
-    if (e.target.closest('[data-open-cart]')) hidePair();
+    if (e.target.closest('[data-open-cart]')) { hidePair(); closeSheet(); }
   });
 
   $('[data-add-smoothie]').addEventListener('click', () => {
@@ -369,7 +435,7 @@
   function rCart() {
     if (!state.cart.length) {
       body.innerHTML = `<div class="empty"><p class="bl">Nothing yet.</p><p>Pick a street, grab a bowl, or take a bottle off the shelf.</p>
-        <a class="btn btn-ink" href="#route" data-close-cart>Browse smoothies</a>
+        <a class="btn btn-ink" href="#smoothies" data-close-cart>Browse smoothies</a>
         ${state.last ? `<button class="btn btn-line" type="button" data-track>Track your last order (${esc(state.last.no)})</button>` : ''}</div>`;
       foot.innerHTML = '';
       return;
@@ -543,9 +609,10 @@
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.sec-head, .bowl, .bottle, .mission, .truck-card, .cater').forEach(el => { el.classList.add('rv'); io.observe(el); });
+  $$('.sec-head, .kind, .bottle, .mission, .truck-card, .cater').forEach(el => { el.classList.add('rv'); io.observe(el); });
 
-  selectStreet('western-ave');
+  selectStreet('vermont-ave', { quiet: true });
+  setCup('western-ave');
   syncCount();
   if (location.hash === '#order') openCart();
 })();

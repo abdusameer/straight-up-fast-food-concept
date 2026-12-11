@@ -23,9 +23,10 @@
     <span class="brand-word"><span class="bl">Straight Up</span> <small>Fast Food</small></span>
   </a>
   <nav class="nav" aria-label="Sections">
-    <a href="#route">Smoothies</a>
+    <a href="#smoothies">Smoothies</a>
     <a href="#bowls">Bowls</a>
     <a href="#juice">Juice</a>
+    <a href="#streets">The streets</a>
     <a href="#truck">The truck</a>
   </nav>
   <button class="cart-btn" type="button" data-open-cart aria-label="Open order, 0 items">
@@ -46,7 +47,7 @@
     </h1>
     <p class="lede">Smoothies named for the streets of South L.A., açaí bowls and cold-pressed juice. Every fruit and vegetable is certified organic, poured out of a truck on Vermont.</p>
     <div class="hero-cta">
-      <a class="btn btn-ink" href="#route">Find your street</a>
+      <a class="btn btn-ink" href="#smoothies">See the smoothies</a>
       <a class="btn btn-line" href="https://www.doordash.com/store/straight-up-fast-food-los-angeles-31537903/" target="_blank" rel="noopener">Delivery on DoorDash</a>
     </div>
   </div>
@@ -61,80 +62,19 @@
   </ul>
 </section>
 
-<!-- THE ROUTE -->
-<section class="route" id="route" aria-labelledby="route-title">
+<!-- SMOOTHIES -->
+<section class="menu-sec" id="smoothies" aria-labelledby="smoothies-title">
   <div class="sec-head">
-    <p class="kicker">Organic smoothies · $12</p>
-    <h2 id="route-title">Every smoothie is a street.</h2>
-    <p class="sec-sub">Tap a street on the map. Each line is colored by kind: green, berry, or sweet and soothing. The truck sits on Vermont, just south of Adams.</p>
+    <p class="kicker">Organic smoothies · $12 each</p>
+    <h2 id="smoothies-title">Smoothies</h2>
+    <p class="sec-sub">Sixteen blends, each named for a South L.A. street. Tap one to pick your base milk and add-ons.</p>
   </div>
-
-  <div class="route-grid">
-    <div class="map-wrap">
-      <svg class="map" viewBox="0 0 1000 720" role="img" aria-labelledby="map-t">
-        <title id="map-t">Schematic map of South Los Angeles streets that name Straight Up smoothies. Not to scale.</title>
-        <g class="blocks" aria-hidden="true"></g>
-        <g class="streets"></g>
-        <g class="truck-pin" aria-hidden="true" transform="translate(632 318)">
-          <circle r="22" class="pin-pulse"/>
-          <circle r="13" class="pin-dot"/>
-          <text x="22" y="40" class="pin-label">2600 S Vermont · the truck</text>
-        </g>
-      </svg>
-      <p class="map-note">Schematic, not to scale. Slauson is a couple of miles further south than drawn.</p>
-    </div>
-
-    <article class="stop" aria-live="polite">
-      <div class="stop-photo"><img alt="" width="760" height="760"></div>
-      <div class="stop-body">
-        <div class="sign sign-stop"><span data-s="name">Western Ave</span></div>
-        <p class="stop-group" data-s="group">Green</p>
-        <p class="stop-ing" data-s="ing"></p>
-        <fieldset class="opt">
-          <legend>Base</legend>
-          <div class="chips" data-base>
-            <button type="button" aria-pressed="true">Almond</button>
-            <button type="button" aria-pressed="false">Oat</button>
-            <button type="button" aria-pressed="false">Coconut</button>
-            <button type="button" aria-pressed="false">Rice</button>
-          </div>
-        </fieldset>
-        <fieldset class="opt">
-          <legend>Add-ons <small>priced at the truck</small></legend>
-          <div class="chips" data-addons>
-            <button type="button" aria-pressed="false">Sea moss</button>
-            <button type="button" aria-pressed="false">Goji berries</button>
-            <button type="button" aria-pressed="false">Plant protein</button>
-            <button type="button" aria-pressed="false">Almond butter</button>
-            <button type="button" aria-pressed="false">Granola</button>
-            <button type="button" aria-pressed="false">Spirulina</button>
-            <button type="button" aria-pressed="false">Blue Majik</button>
-            <button type="button" aria-pressed="false">Dates</button>
-          </div>
-        </fieldset>
-        <div class="cupline" data-cupline aria-live="polite"></div>
-        <div class="stop-foot">
-          <span class="price">$12</span>
-          <button class="btn btn-ink" type="button" data-add-smoothie>Add to order</button>
-        </div>
-      </div>
-      <div class="pair" data-pair hidden>
-        <p class="kicker">In your order ✓</p>
-        <h3 class="pair-title" data-pair-title>Goes with it</h3>
-        <ul class="pair-list" data-pair-list></ul>
-        <div class="pair-actions">
-          <button class="btn btn-ink" type="button" data-open-cart>Check out</button>
-          <button class="btn btn-line" type="button" data-pair-close>Keep browsing</button>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="street-list" aria-label="All smoothies">
-    <div class="sl-col"><h3 class="g-green">Green</h3><div class="chips" data-list="green"></div></div>
-    <div class="sl-col"><h3 class="g-berry">Berry</h3><div class="chips" data-list="berry"></div></div>
-    <div class="sl-col"><h3 class="g-sweet">Sweet &amp; soothing</h3><div class="chips" data-list="sweet"></div></div>
-  </div>
+  <nav class="kinds" aria-label="Smoothie kinds">
+    <a href="#k-green"><i class="g-green"></i>Green <small>5</small></a>
+    <a href="#k-berry"><i class="g-berry"></i>Berry <small>5</small></a>
+    <a href="#k-sweet"><i class="g-sweet"></i>Sweet &amp; soothing <small>6</small></a>
+  </nav>
+  <div class="kind-groups" data-groups></div>
 </section>
 
 <!-- BOWLS -->
@@ -177,6 +117,39 @@
       <p>Three days of cold-pressed juice to reset, energize and nourish.</p>
       <div class="stop-foot"><span class="price">$144</span><button class="btn btn-ink" type="button" data-add='{"name":"3-Day Cleanse","price":144}'>Add</button></div>
     </div>
+  </div>
+</section>
+
+<!-- THE STREETS -->
+<section class="route" id="streets" aria-labelledby="route-title">
+  <div class="sec-head">
+    <p class="kicker">Where the names come from</p>
+    <h2 id="route-title">Every smoothie is a street.</h2>
+    <p class="sec-sub">The menu is a map of the neighborhood the truck serves. Tap a street to see the cup that carries its name.</p>
+  </div>
+  <div class="route-grid">
+    <div class="map-wrap">
+      <svg class="map" viewBox="0 0 1000 720" role="img" aria-labelledby="map-t">
+        <title id="map-t">Schematic map of South Los Angeles streets that name Straight Up smoothies. Not to scale.</title>
+        <g class="blocks" aria-hidden="true"></g>
+        <g class="streets"></g>
+        <g class="truck-pin" aria-hidden="true" transform="translate(632 318)">
+          <circle r="22" class="pin-pulse"/>
+          <circle r="13" class="pin-dot"/>
+          <text x="22" y="40" class="pin-label">2600 S Vermont · the truck</text>
+        </g>
+      </svg>
+      <p class="map-note">Schematic, not to scale. Slauson is a couple of miles further south than drawn.</p>
+    </div>
+    <aside class="street-card" aria-live="polite">
+      <img data-sc-img alt="" width="760" height="760">
+      <div class="street-card-body">
+        <div class="sign"><span data-sc-name>Vermont Ave</span></div>
+        <p class="stop-group" data-sc-group></p>
+        <p data-sc-ing></p>
+        <button class="btn btn-ink" type="button" data-sc-order>Order this one</button>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -223,6 +196,56 @@
   <img src="img/logo.webp" alt="Straight Up Fast Food logo" width="96" height="96">
   <p>Unofficial website concept by Lumera Creative, made as a pitch. Not affiliated with or approved by Straight Up Fast Food. Menu and prices follow their printed menu (Oct 2024); food photos are theirs, from straightupfastfood.com, retouched with AI; Hoover St, Slauson Ave, Normandie Ave and the Crenshaw Bowl are AI concept images, since their store has no photo of those.</p>
 </footer>
+
+<!-- CUSTOMIZE SHEET -->
+<div class="sheet" data-sheet hidden>
+  <div class="sheet-scrim" data-close-sheet></div>
+    <article class="stop" role="dialog" aria-modal="true" aria-labelledby="stop-name">
+      <button class="x stop-x" type="button" data-close-sheet aria-label="Close">×</button>
+      <div class="stop-photo"><img alt="" width="760" height="760"></div>
+      <div class="stop-body">
+        <div class="sign sign-stop"><span data-s="name" id="stop-name">Western Ave</span></div>
+        <p class="stop-group" data-s="group">Green</p>
+        <p class="stop-ing" data-s="ing"></p>
+        <fieldset class="opt">
+          <legend>Base</legend>
+          <div class="chips" data-base>
+            <button type="button" aria-pressed="true">Almond</button>
+            <button type="button" aria-pressed="false">Oat</button>
+            <button type="button" aria-pressed="false">Coconut</button>
+            <button type="button" aria-pressed="false">Rice</button>
+          </div>
+        </fieldset>
+        <fieldset class="opt">
+          <legend>Add-ons <small>priced at the truck</small></legend>
+          <div class="chips" data-addons>
+            <button type="button" aria-pressed="false">Sea moss</button>
+            <button type="button" aria-pressed="false">Goji berries</button>
+            <button type="button" aria-pressed="false">Plant protein</button>
+            <button type="button" aria-pressed="false">Almond butter</button>
+            <button type="button" aria-pressed="false">Granola</button>
+            <button type="button" aria-pressed="false">Spirulina</button>
+            <button type="button" aria-pressed="false">Blue Majik</button>
+            <button type="button" aria-pressed="false">Dates</button>
+          </div>
+        </fieldset>
+        <div class="cupline" data-cupline aria-live="polite"></div>
+        <div class="stop-foot">
+          <span class="price">$12</span>
+          <button class="btn btn-ink" type="button" data-add-smoothie>Add to order</button>
+        </div>
+      </div>
+      <div class="pair" data-pair hidden>
+        <p class="kicker">In your order ✓</p>
+        <h3 class="pair-title" data-pair-title>Goes with it</h3>
+        <ul class="pair-list" data-pair-list></ul>
+        <div class="pair-actions">
+          <button class="btn btn-ink" type="button" data-open-cart>Check out</button>
+          <button class="btn btn-line" type="button" data-pair-close>Keep browsing</button>
+        </div>
+      </div>
+    </article>
+</div>
 
 <!-- ORDER DRAWER -->
 <div class="drawer" data-drawer hidden>
